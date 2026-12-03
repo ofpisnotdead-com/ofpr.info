@@ -14,7 +14,6 @@ gem 'sequel'
 gem 'sinatra'
 
 group :development, :test do
-  gem 'bundler-audit'
   gem 'rack-test'
   gem 'rspec'
   gem 'rubocop'

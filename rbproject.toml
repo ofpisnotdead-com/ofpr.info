@@ -7,6 +7,5 @@ description = "Serves the ofpr.info archive at the urls test.ofpr.info has, with
 test = "rspec"
 lint = "rubocop"
 "lint:fix" = "rubocop -A"
-audit = "bundle-audit check --update"
 check = "rake check"
 dev = "puma -p 9292"
