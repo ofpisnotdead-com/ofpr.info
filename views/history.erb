@@ -1,0 +1,91 @@
+<%
+  first_year = 2001
+  last_year = 2027
+  span = last_year - first_year
+  domains = [
+    ['operationflashpoint.d2.cz', [[2001.45, 2002.7]], 'the first home, June 2001'],
+    ['operationflashpoint.cz', [[2001.6, 2002.7]], 'with operation-flashpoint.cz'],
+    ['ofp.info', [[2002.0, 2008.05]], 'from January 2002 until it expired'],
+    ['ofp.gamezone.cz', [[2002.85, 2006.05]], 'until the portal changed hands'],
+    ['ofp.gamepark.cz', [[2006.08, 2018.42]], 'until the site closed'],
+    ['ofp.gamepark.eu', [[2006.8, 2015.8]], 'alongside ofp.gamepark.cz'],
+    ['ofpr.info', [[2006.66, 2018.42], [2021.07, 2027]], 'the downloads from 2006, the site since 2021']
+  ]
+%>
+<div class="panel history">
+  <h1 class="article__title listing__title">History</h1>
+  <p class="updates__lede">The site changed its address more often than its look. What
+    follows is pieced together from its own news and from when the Wayback Machine first and
+    last saw each address answer.</p>
+
+  <h2 class="stock__title">Where the site lived</h2>
+  <div class="domains" role="list">
+    <% domains.each do |name, spans, note| %>
+      <div class="domains__row" role="listitem">
+        <p class="domains__name"><code><%= name %></code> <span class="domains__note"><%= note %></span></p>
+        <div class="domains__track">
+          <% spans.each do |from, to| %>
+            <span class="domains__bar" style="left: <%= ((from - first_year) * 100.0 / span).round(2) %>%; width: <%= ((to - from) * 100.0 / span).round(2) %>%"></span>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+    <div class="domains__axis" aria-hidden="true">
+      <% (first_year...last_year).step(5) do |year| %>
+        <span style="left: <%= ((year - first_year) * 100.0 / span).round(2) %>%"><%= year %></span>
+      <% end %>
+    </div>
+  </div>
+
+  <h2 class="stock__title">How it got there</h2>
+  <ol class="timeline">
+    <li><p class="update__date">21 June 2001</p>
+      <p>m@ster starts a Czech Flashpoint page at <code>operationflashpoint.d2.cz</code>,
+        soon also <code>operationflashpoint.cz</code> and <code>operation-flashpoint.cz</code>.</p></li>
+    <li><p class="update__date">December 2001</p>
+      <p>Bojler, Monti and Maggo found the site in the shape it kept for years.</p></li>
+    <li><p class="update__date">3 January 2002</p>
+      <p><a href="/2531-our-new-domain.html">A new domain</a>: <code>www.ofp.info</code>.</p></li>
+    <li><p class="update__date">February 2002</p>
+      <p>Two server moves in two weeks, <a href="/2682-new-server.html">for more space and
+        bandwidth</a>, then <a href="/2727-new-server.html">a faster one</a>, while
+        <code>operationflashpoint.cz</code> stops answering.</p></li>
+    <li><p class="update__date">Late 2002</p>
+      <p>The Wayback Machine first sees the site at <code>ofp.gamezone.cz</code>, on the Czech
+        Game Zone portal.</p></li>
+    <li><p class="update__date">Around 2003</p>
+      <p>Cervo takes the site over.</p></li>
+    <li><p class="update__date">1 April 2005</p>
+      <p><a href="/7802-ofp-info-change-of-direction.html">OFP.info switches to Rome: Total
+        War</a>. <a href="/7807-ofp-info-is-not-switching-to-rome-total-war.html">It does
+        not.</a></p></li>
+    <li><p class="update__date">February 2006</p>
+      <p>The Game Zone domain goes to a new owner. <a href="/8784-ofp-info-back-online.html">After
+        three days offline</a> the site is back at <code>ofp.gamepark.cz</code>; old download
+        links work with "gamezone" changed to "gamepark".</p></li>
+    <li><p class="update__date">August 2006</p>
+      <p><a href="/9373-site-downtimes-and-new-ftp-links.html">The downloads move</a> to a
+        rented server under <code>ofpr.info</code>, as the host could no longer carry the
+        traffic from outside the Czech Republic.</p></li>
+    <li><p class="update__date">September 2007</p>
+      <p>The team opens <a href="/9704-new-armedassault-info-site-online.html">ArmedAssault.info</a>
+        for the game's successor.</p></li>
+    <li><p class="update__date">January 2008</p>
+      <p><a href="/9737-domain-ofp-info-down.html">The <code>ofp.info</code> domain
+        expires</a>.</p></li>
+    <li><p class="update__date">December 2012</p>
+      <p><a href="/9866-ofpr-info-file-server-hosting.html">Jerry Hopper hosts the download
+        server</a>.</p></li>
+    <li><p class="update__date">2 June 2018</p>
+      <p><code>ofp.gamepark.cz</code> closes, after 16 years.</p></li>
+    <li><p class="update__date">July 2018</p>
+      <p>The Polish Flashpoint Community launches OFP.info 2.0, a copy of the whole site, and
+        <a href="/10673-pfc-takes-over-ofp-info.html">writes its history down</a>.</p></li>
+    <li><p class="update__date">24 January 2021</p>
+      <p><code>ofpr.info</code> points at OFP.info 2.0, thanks to
+        <a href="https://ofpisnotdead.com/">ofpisnotdead.com</a>.</p></li>
+    <li><p class="update__date">November 2026</p>
+      <p>The archive is rebuilt at <code>ofpr.info</code>, and the sites it once hosted come
+        back one by one. <a href="<%= page_url('/updates') %>">What changed since</a>.</p></li>
+  </ol>
+</div>
