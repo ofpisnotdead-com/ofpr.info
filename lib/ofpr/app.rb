@@ -141,7 +141,8 @@ module Ofpr
 
     get(%r{/convert(?:\.html)?}) { convert }
 
-    get(%r{/updates(?:\.html)?}) { updates }
+    get(%r{/updates(?:\.html)?}) { static_page(:updates, 'Updates') }
+    get(%r{/history(?:\.html)?}) { static_page(:history, 'History') }
 
     get('/dead-links.tsv') do
       send_file DeadLinks.file, type: 'text/tab-separated-values;charset=utf-8',
@@ -219,10 +220,10 @@ module Ofpr
                "&searchphrase=#{params['searchphrase'] || 'all'}", 303
     end
 
-    def updates
-      @page_title = 'Updates'
-      @canonical = '/updates'
-      erb :updates
+    def static_page(view, title)
+      @page_title = title
+      @canonical = "/#{view}"
+      erb view
     end
 
     def serve_page

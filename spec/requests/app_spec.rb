@@ -687,6 +687,20 @@ RSpec.describe 'the site', type: :request do
     end
   end
 
+  describe 'the history page' do
+    it 'serves it with or without the suffix, linked from every page' do
+      get '/history.html'
+
+      expect(last_response).to be_ok
+      expect(last_response.body).to include('ofp.gamepark.cz')
+
+      get '/history'
+
+      expect(last_response).to be_ok
+      expect(last_response.body).to include('href="/history')
+    end
+  end
+
   describe 'the updates page' do
     it 'serves it with or without the suffix' do
       get '/updates.html'
