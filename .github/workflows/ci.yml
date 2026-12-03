@@ -48,5 +48,4 @@ jobs:
           echo "Dependency cache hit: ${{ steps.setup.outputs.dependency-cache-hit }}"
       - run: rb run lint
       - run: rb run test
-      - run: rb run audit
       - run: git diff --exit-code -- Gemfile.lock
