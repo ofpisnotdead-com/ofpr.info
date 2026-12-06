@@ -131,10 +131,10 @@ RSpec.describe Ofpr::Links do
     end
 
     it 'keeps the first whole url when it is not a picture' do
-      html = '<a href="/ofpgm/forum/index.php?showtopic=15561/ofpgm/forum/' \
-             'index.php?showtopic=15561">topic</a>'
+      html = '<a href="/ofpgm/forum/index.php?showtopic=15560/ofpgm/forum/' \
+             'index.php?showtopic=15560">topic</a>'
 
-      expect(repair(html)).to eq('<a href="/ofpgm/forum/index.php?showtopic=15561">topic</a>')
+      expect(repair(html)).to eq('<a href="/ofpgm/forum/index.php?showtopic=15560">topic</a>')
     end
 
     it 'leaves a url that was never spliced' do
