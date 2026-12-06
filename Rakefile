@@ -2,7 +2,7 @@ require 'json'
 require 'rack/utils'
 require 'strscan'
 
-MIRROR = ENV.fetch('MIRROR', File.expand_path('../ofp-archive-catalog/ofpr-mirror', __dir__))
+MIRROR = ENV.fetch('MIRROR', File.expand_path('ofpr-mirror', __dir__))
 SEED = File.expand_path('db/seed.json', __dir__)
 OLD_IDS = File.expand_path('db/old_ids.tsv', __dir__)
 DUMP = ENV.fetch('DUMP', File.join(MIRROR, '_source/ofp-Fri.sql'))

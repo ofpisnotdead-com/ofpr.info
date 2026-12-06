@@ -9,5 +9,9 @@
 # only symlinked in for development.
 /public/ofpgm
 
+# The site mirror lives in the ofp-archive checkout beside this one and is mounted here
+# by symlink for development; see ../ofp-archive/ARCHIVES.md.
+/ofpr-mirror
+
 # The global gitignore excludes this; it is wanted here, for rb users.
 !rbproject.toml
