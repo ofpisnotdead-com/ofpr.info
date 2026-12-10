@@ -3,8 +3,8 @@ RSpec.describe Ofpr::Presenter do
 
   it 'reads a card with no prose beside it as plain text in a listing' do
     card = {'type' => 'card', 'labels' => %w[Author Size Language],
-            'rows' => [['[BoweryBaker](mailto:test@test.cz)', '1,05 MB', 'English']]}
+            'rows' => [['[BoweryBaker](mailto:test@test.cz)', '1,05 MB', '![](/ofpgm/images/en.jpg)']]}
 
-    expect(view.intro(body_blocks: [card])).to eq('BoweryBaker - 1,05 MB - English')
+    expect(view.intro(body_blocks: [card])).to eq('BoweryBaker - 1,05 MB')
   end
 end
