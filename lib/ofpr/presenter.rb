@@ -33,7 +33,8 @@ module Ofpr
       return Prose.plain(opening['markdown'], limit: 190) if opening
 
       card = blocks(article).find { |block| block['type'] == 'card' }
-      card && card['rows'].first&.join(' - ')
+      row = card && card['rows'].first
+      row && Prose.plain(row.join(' - '), limit: 190)
     end
 
     # The picture a listing shows: the card's screenshot, or the first thumbnail that

@@ -19,6 +19,31 @@ RSpec.describe Ofpr::Markdown do
     MARKDOWN
   end
 
+  it 'keeps the flag under a Language label as the language it stands for' do
+    html = '<TABLE><TR><TD ROWSPAN=3><img src="/ofpgm/news/pics/sectionpics/NoAvail.jpg"></TD>' \
+           '<TD>Author</TD><TD>Size</TD><TD>Language</TD></TR><TR><TD><b>BoweryBaker</b></TD>' \
+           '<TD><b>[1,05 MB]</b></TD><TD> <IMG src="../../ofpgm/images/en.jpg"> </TD></TR>' \
+           '<TR><TH COLSPAN=3><a href="https://files.ofpisnotdead.com/files/ofpd/m.rar">' \
+           '<img src="../../ofpgm/images/downloadftp1.jpg"></a></TH></TR></TABLE>'
+
+    expect(convert(html)).to eq(<<~MARKDOWN.strip)
+      ![](/ofpgm/news/pics/sectionpics/NoAvail.jpg)
+
+      | Author | Size | Language |
+      | --- | --- | --- |
+      | **BoweryBaker** | **[1,05 MB]** | English |
+
+      [![](/ofpgm/images/downloadftp1.jpg)](https://files.ofpisnotdead.com/files/ofpd/m.rar)
+    MARKDOWN
+  end
+
+  it 'names every language when a cell holds more than one flag' do
+    html = '<TABLE><TR><TD>Author</TD><TD>Language</TD></TR><TR><TD>Kegetys</TD>' \
+           '<TD><b><IMG src="../../ofpgm/images/en.jpg"> <IMG src="../../ofpgm/images/ger.jpg"></b></TD></TR></TABLE>'
+
+    expect(convert(html)).to eq("| Author | Language |\n| --- | --- |\n| Kegetys | English, German |")
+  end
+
   it 'writes a link to the site itself as a path' do
     html = '<a href="../../ofpgm/news/pics/x.jpg">one</a> ' \
            '<a href="http://ofpr.info.paradoxstudio.uk/2679-opflashpoint-it">two</a>'

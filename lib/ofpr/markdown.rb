@@ -58,6 +58,9 @@ module Ofpr
     INLINE_SPACE = /[\s\u0001]*[\n\u0001][\s\u0001]*/
     FOLLOWING_HEADING = HEADINGS.map { |tag| "following::#{tag}" }.join('|').freeze
     CLOAKED = /getElementById\('cloak([0-9a-f]+)'\)/
+    FLAG = %r{!\[[^\]]*\]\(/ofpgm/images/([a-z]+)\.(?:jpe?g|gif|png)\)}i
+    FLAGS = {'en' => 'English', 'ger' => 'German', 'spa' => 'Spanish', 'es' => 'Spanish', 'cz' => 'Czech',
+             'fre' => 'French', 'pol' => 'Polish', 'it' => 'Italian'}.freeze
     LITERAL = /'([^']*)'/
     # One javascript assignment. A quoted piece is taken whole, because the entities
     # the address is spelled with are full of the semicolon that ends the statement.
@@ -303,8 +306,23 @@ module Ofpr
 
         lead, trail = pictures(rows)
         apart(lead)
-        @out << "\n\n" << grid(rows.map { |row| row.reject(&:last).map(&:first) }) << "\n\n"
+        @out << "\n\n" << grid(rows.each_with_index.map { |row, at| values(row, at) }) << "\n\n"
         apart(trail)
+      end
+
+      # A picture in a row of values is a value: the flag under a Language label.
+      def values(row, at)
+        kept = at.zero? || row.all?(&:last) ? row.reject(&:last) : row
+        kept.map { |text, picture| picture ? language(text) : text }
+      end
+
+      def language(text)
+        names = text.scan(FLAG).map { |(flag)| FLAGS[flag.downcase] }
+        flags_only?(text, names) ? names.join(', ') : text
+      end
+
+      def flags_only?(text, names)
+        names.any? && names.none?(&:nil?) && text.gsub(FLAG, '').delete('*_').strip.empty?
       end
 
       def apart(parts)
@@ -324,7 +342,7 @@ module Ofpr
       def pictures(rows)
         first, *rest = rows
         [first.select(&:last).map(&:first),
-         rest.flat_map { |row| row.select(&:last).map(&:first) }]
+         rest.select { |row| row.all?(&:last) }.flat_map { |row| row.map(&:first) }]
       end
 
       def grid(rows)
