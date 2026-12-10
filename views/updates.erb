@@ -1,7 +1,8 @@
 <div class="panel updates">
   <h1 class="article__title listing__title">Updates</h1>
   <p class="updates__lede">The articles are the old site's and do not change. What the
-    archive can still serve of what they point at does.</p>
+    archive can still serve of what they point at does. <a href="/updates.xml">Follow the
+    updates by RSS</a>.</p>
 
   <h2 class="stock__title">Dead links left</h2>
   <ul class="stock">
@@ -16,176 +17,13 @@
     one of them with an article that asks for it. If you have a file on an old drive,
     the report link below is the way in.</p>
 
-  <section class="update">
-    <p class="update__date"><time datetime="2026-12-10">10 December 2026</time></p>
-    <h2 class="update__title">Mission cards with a language</h2>
+  <% Ofpr::Changelog.entries.each do |entry| %><section class="update" id="<%= entry.anchor %>">
+    <p class="update__date"><time datetime="<%= entry.date.iso8601 %>"><%= entry.date.strftime('%-d %B %Y') %></time></p>
+    <h2 class="update__title"><%== entry.title %></h2>
     <ul>
-      <li><strong>108 mission stories</strong> showed their card as a line of text that began
-        with "Author - Size - Island - Language", in the story and in the listings. They now
-        show the card, with the flags of their languages.</li>
-      <li><strong>52 EditorExtra entries</strong> show their author and size in the same card.</li>
+      <% entry.items.each do |item| %><li><%== item %></li>
+      <% end %>
     </ul>
   </section>
 
-  <section class="update">
-    <p class="update__date"><time datetime="2026-12-10">10 December 2026</time></p>
-    <h2 class="update__title">OFP.info 3.0</h2>
-    <ul>
-      <li>The site is now called OFP.info 3.0, to go with the game's remaster. The stories
-        keep the words and pictures they were written with.</li>
-    </ul>
-  </section>
-
-  <section class="update">
-    <p class="update__date"><time datetime="2026-12-06">6 December 2026</time></p>
-    <h2 class="update__title">The OFP.info forum, read only</h2>
-    <ul>
-      <li><a href="/_hosted/ofpforum/forum/">OFP.info's forum</a> as the Internet Archive kept
-        it: 166 topics of the more than 20,000 the board held, from 2002 to 2007, with the
-        forums of the mods and sites it hosted. Members' pages and posting are left out.</li>
-      <li><a href="/_hosted/ofpforum/forum/survives.html">What survives</a> lists every kept
-        topic by board, since most of them appear on no captured listing.</li>
-      <li>Stories that linked a kept topic or the board's front lead there again.</li>
-      <li>A link to the forum joins the footer.</li>
-    </ul>
-  </section>
-
-  <section class="update">
-    <p class="update__date"><time datetime="2026-12-03">3 December 2026</time></p>
-    <h2 class="update__title">Where the site lived</h2>
-    <ul>
-      <li><a href="/history">History</a> charts every address the site used, from
-        operationflashpoint.d2.cz in 2001 through ofp.info, ofp.gamezone.cz and
-        ofp.gamepark.cz to ofpr.info, each move linked to the story that announced it. It
-        joins the footer.</li>
-      <li><strong>36 stories</strong> that linked the dead paradoxstudio.uk mirror point at
-        the same files on the file server.</li>
-      <li><strong>46 stories</strong> that linked ofp.info/liberation4145 or
-        ofp.info/italianww2 lead to the rebuilt sites.</li>
-      <li>The contact link in <a href="/9807-dead-links.html">Dead links</a> opens the
-        report form.</li>
-    </ul>
-  </section>
-
-  <section class="update">
-    <p class="update__date"><time datetime="2026-11-22">22 November 2026</time></p>
-    <h2 class="update__title">The Czech Flashpoint section</h2>
-    <ul>
-      <li><a href="/_hosted/tiscali/">A Czech Operation Flashpoint site</a> from 2001 to 2008,
-        in Czech: its news, articles, tutorials and the scripting manual, and all 396 mission
-        pages, 366 of them with their file. It was also the Czech home of the &#268;SLA addon,
-        and the &#268;SLA 2 updates and the Czech patches are back with it.</li>
-      <li><strong>About 80 stories</strong> that linked the site lead there again.</li>
-      <li>Its &#268;SLA addon button joins the footer row of rescued sites.</li>
-    </ul>
-  </section>
-
-  <section class="update">
-    <p class="update__date"><time datetime="2026-11-19">19 November 2026</time></p>
-    <h2 class="update__title">Three more sites, and the footer row of rescued sites</h2>
-    <ul>
-      <li><a href="/_hosted/mapfact/">Mapfact.net</a>, the German mission and addon site that
-        hosted RHS, as it was up to 2008: its news, mission, addon and tool pages and over 200
-        downloads, shipped with it or linked to copies on the file server. Its first 2002 design
-        is back too.</li>
-      <li><a href="/_hosted/bwmod/">BWMod</a>, the Bundeswehr mod, in its 2006 design: news,
-        projects, team, FAQ, downloads and its forum, read only.</li>
-      <li><a href="/_hosted/pedagnemod/">Pedagne Mod</a>, the Italian forces mod, with its
-        island, addons, missions and all 34 downloads; the pictures Word drew only for Internet
-        Explorer now show in any browser.</li>
-      <li><strong>88 stories</strong> that linked these sites lead there again.</li>
-      <li>The footer row of rescued sites carries the buttons of BWMod, Mapfact, Liberation
-        1941-1945, Operation Husky and Pedagne Mod, most of them from the old site's own
-        collection of mod banners.</li>
-      <li>Nine of the old site's articles now come from RozekPoland's source files instead of
-        copies saved off the old site with its pop-up and tracking.</li>
-    </ul>
-  </section>
-
-  <section class="update">
-    <p class="update__date"><time datetime="2026-11-17">17 November 2026</time></p>
-    <h2 class="update__title">Two mod sites back from the Wayback Machine</h2>
-    <ul>
-      <li><a href="/_hosted/lib4145/">Liberation 1941-1945</a>, the Russian WW2 mod:
-        news, archive, team, art and 18 downloads, the installer and its update among
-        them.</li>
-      <li><a href="/_hosted/ophusky/">Operation Husky</a>, the Italian WW2 mod: its news
-        and galleries, thinner, as most of its screenshots were never captured.</li>
-      <li><strong>40 stories</strong> that linked them lead there again.</li>
-      <li>Links to files no capture kept now read as plain text instead of leading
-        nowhere, on these sites and on OFP High Command.</li>
-    </ul>
-  </section>
-
-  <section class="update">
-    <p class="update__date"><time datetime="2026-11-15">15 November 2026</time></p>
-    <h2 class="update__title">OFP High Command and the old site's own pages</h2>
-    <ul>
-      <li><a href="/_hosted/pcverden/">OFP High Command</a>, pcverden's mission and
-        addon site, rebuilt from its 2004 captures with 180 downloads, many of them
-        found again in other archives.</li>
-      <li>17 of the old site's own articles and its team page with all 16 members, the
-        pictures they lost recovered from the Wayback Machine.</li>
-      <li><strong>52 stories</strong> relinked to what they point at.</li>
-    </ul>
-  </section>
-
-  <section class="update">
-    <p class="update__date"><time datetime="2026-11-14">14 November 2026</time></p>
-    <h2 class="update__title">Sites the old site hosted, served again</h2>
-    <ul>
-      <li><a href="/_hosted/ofpmm/">OFP Movie Makers</a>,
-        <a href="/_hosted/theofpfaq/">The Avon Lady's OFP FAQ</a> and
-        <a href="/_hosted/brsseb/">brsseb's addon tutorials</a>, with their old
-        addresses still finding the page.</li>
-      <li>The stories that linked them lead there, and the footer links them with the
-        88x31 buttons the old site used, Ruprt's OFP help with them.</li>
-      <li>Every newsmaker has a page of the stories they wrote, linked from the
-        byline.</li>
-    </ul>
-  </section>
-
-  <section class="update">
-    <p class="update__date"><time datetime="2026-11-11">11 November 2026</time></p>
-    <h2 class="update__title">Dead links pointed at copies that still answer</h2>
-    <ul>
-      <li>Downloads on hosts that are gone lead to the same file on
-        <code>files.ofpisnotdead.com</code> where it is kept there.</li>
-      <li>8 Mapfact archives, 6 other downloads and 7 pictures recovered from the Wayback
-        Machine, Tarin island's mushrooms among them, and the FFUR/SLX 1.0 installer from
-        an archive collection.</li>
-      <li>Galleries that follow one another merge into one, search shows ten results a
-        page, and <code>?wide=1</code> and <code>?wide=2</code> widen a page.</li>
-    </ul>
-  </section>
-
-  <section class="update">
-    <p class="update__date"><time datetime="2026-11-09">9 November 2026</time></p>
-    <h2 class="update__title">238 files back out of the archives</h2>
-    <ul>
-      <li><strong>100 downloads, 68 pictures and 70 files and pages from the hosted
-        sites</strong> restored, 2.9 GB of them, out of the Wayback Machine, GameFront's
-        mirror and a private archive of the old file sites.</li>
-      <li>15 are the nearest surviving copy rather than the release named, and 2 are
-        damaged, kept the way the only source left serves them.</li>
-      <li>A download that needs other addons now lists them, each one linked.</li>
-      <li>What is left was nearly all on <code>ofp.gamepark.cz</code>, which no web
-        archive ever crawled.</li>
-    </ul>
-  </section>
-
-  <section class="update">
-    <p class="update__date"><time datetime="2026-11-08">8 November 2026</time></p>
-    <h2 class="update__title">The archive is back</h2>
-    <ul>
-      <li><strong>10,245 articles</strong> at the addresses they were published at:
-        news from 2001 to 2019, addons, missions, MODS, patches and utilities.</li>
-      <li>Old <code>index.php?showthis=</code> links still land on the right article,
-        and <a href="<%= page_url('/convert') %>">Convert</a> looks one up.</li>
-      <li>Rebuilt pages: readable on a phone, a dark theme that follows the system,
-        pictures that open where they are, linked videos playing in place.</li>
-      <li>Search across every title, body and author, and the files served from
-        <a href="https://ofpisnotdead.com/">ofpisnotdead.com</a>.</li>
-    </ul>
-  </section>
-</div>
+  <% end %></div>

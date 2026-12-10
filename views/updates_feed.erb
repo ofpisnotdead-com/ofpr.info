@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>OFP.info 3.0 - Updates</title>
+  <link><%= absolute('/updates.html') %></link>
+  <atom:link href="<%= absolute('/updates.xml') %>" rel="self" type="application/rss+xml"/>
+  <description>What the Operation Flashpoint archive at ofpr.info can serve again.</description>
+  <language>en</language>
+<% Ofpr::Changelog.entries.each do |entry| %>  <item>
+    <title><%= Ofpr::Prose.decoded(entry.title) %></title>
+    <link><%= absolute("/updates.html##{entry.anchor}") %></link>
+    <guid isPermaLink="false">ofpr-update-<%= entry.anchor %></guid>
+    <pubDate><%= Time.utc(entry.date.year, entry.date.month, entry.date.day, 12).rfc2822 %></pubDate>
+    <description><%= Ofpr::Changelog.feed_html(entry, request.base_url) %></description>
+  </item>
+<% end %></channel>
+</rss>

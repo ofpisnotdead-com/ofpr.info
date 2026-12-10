@@ -1,6 +1,7 @@
 require_relative 'ofpr/database'
 require_relative 'ofpr/article'
 require_relative 'ofpr/bullets'
+require_relative 'ofpr/changelog'
 require_relative 'ofpr/conversion'
 require_relative 'ofpr/dead_links'
 require_relative 'ofpr/extractor'
