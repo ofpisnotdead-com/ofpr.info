@@ -45,7 +45,7 @@ module Ofpr
 
       # Stored text keeps the entities the capture had. The browser title is the one
       # place the rebuild prints them decoded.
-      def page_title = @page_title ? "OFP.info 2.5 - #{Prose.decoded(@page_title)}" : 'OFP.info 2.5'
+      def page_title = @page_title ? "OFP.info 3.0 - #{Prose.decoded(@page_title)}" : 'OFP.info 3.0'
 
       def canonical = page_url(@canonical || '/')
 
