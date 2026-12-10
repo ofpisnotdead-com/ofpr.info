@@ -5,7 +5,7 @@ require_relative 'prose'
 module Ofpr
   # The schema.org Article block the rebuild puts in the head of every article page.
   class StructuredData
-    SITE = 'OFP.info 2.5'.freeze
+    SITE = 'OFP.info 3.0'.freeze
     KEYWORDS = 'ofp, operation, flashpoint, operationflashpoint, arma, cold, war, assault, cwa, ' \
                'coldwarassault, bohemia, interactive, bohemiainteractive, ofpinfo, ofprinfo, ' \
                'ofp.info, ofpr.info, ofp.gamepark.cz'.freeze

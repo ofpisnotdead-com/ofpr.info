@@ -231,7 +231,7 @@ RSpec.describe 'the site', type: :request do
 
       get '/addons/vehicles.html'
 
-      expect(last_response.body).to include('<title>OFP.info 2.5 - Vehicles</title>')
+      expect(last_response.body).to include('<title>OFP.info 3.0 - Vehicles</title>')
       expect(last_response.body).not_to include('unofaddons/vehicles')
     end
 
@@ -304,7 +304,7 @@ RSpec.describe 'the site', type: :request do
       get '/addons.html'
 
       expect(last_response).to be_ok
-      expect(last_response.body).to include('<title>OFP.info 2.5 - Addons</title>')
+      expect(last_response.body).to include('<title>OFP.info 3.0 - Addons</title>')
       expect(last_response.body).to include('href="/addons/vehicles.html"')
       expect(last_response.body).to include('Weapons')
     end
