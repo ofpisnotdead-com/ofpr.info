@@ -1,6 +1,16 @@
 [
   {
     "date": "2026-12-10",
+    "slug": "nine-more-sites-ofp-info-hosted",
+    "title": "Nine more sites OFP.info hosted",
+    "items": [
+      "Sites the community kept at ofp.info, rebuilt from what the Internet Archive kept of them: <a href=\"/_hosted/swissmod/\">Swiss Mod</a> with its forum, read only, <a href=\"/_hosted/g8/\">G8: Urban War</a>, <a href=\"/_hosted/awol/\">Tales of War</a>, <a href=\"/_hosted/vit/\">VIT Labs</a>, <a href=\"/_hosted/mehanic/\">Mehanic's cars</a>, <a href=\"/_hosted/imuc/\">Iraqi Mod: Unforeseen Circumstances</a>, <a href=\"/_hosted/marcel/\">Marss911's site</a>, <a href=\"/_hosted/john/\">John's addons</a> and the farewell of <a href=\"/_hosted/whitenight/\">Operation White Night</a>.",
+      "Downloads the captures missed lead to the same files on the file server where it has them.",
+      "<strong>254 stories</strong> that linked these sites lead there again."
+    ]
+  },
+  {
+    "date": "2026-12-10",
     "slug": "the-updates-by-rss",
     "title": "The updates by RSS",
     "items": [
