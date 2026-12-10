@@ -37,6 +37,15 @@ RSpec.describe Ofpr::Markdown do
     MARKDOWN
   end
 
+  it 'lifts the download row out of a card when a mirror link sits beside the button' do
+    html = '<TABLE><TR><TD ROWSPAN=3><img src="/ofpgm/editorextra/screenshots/S043.jpg"><TD>Author<TD>Size' \
+           '<TR><TD><B>Spooner<TD><B>[541 kB]<TR><TH COLSPAN=3>' \
+           '<a href="https://files.example/a.zip"><img src="../../ofpgm/images/download.jpg"></a> ' \
+           '&nbsp; <small><a href="https://files.example/a.zip">FTP#2</a></small></TABLE>'
+
+    expect(convert(html)).to include("| Author | Size |\n| --- | --- |\n| **Spooner** | **[541 kB]** |")
+  end
+
   it 'writes a link to the site itself as a path' do
     html = '<a href="../../ofpgm/news/pics/x.jpg">one</a> ' \
            '<a href="http://ofpr.info.paradoxstudio.uk/2679-opflashpoint-it">two</a>'
