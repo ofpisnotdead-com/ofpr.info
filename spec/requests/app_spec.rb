@@ -727,4 +727,29 @@ RSpec.describe 'the site', type: :request do
       expect(last_response.body.lines.grep_v(/\A#/).size).to eq(Ofpr::DeadLinks.all.size + 1)
     end
   end
+
+  describe 'the updates' do
+    it 'lists every changelog entry under an anchor of its own' do
+      get '/updates.html'
+
+      entries = Ofpr::Changelog.entries
+      expect(last_response.body.scan('<section class="update"').size).to eq(entries.size)
+      expect(last_response.body).to include(%(id="#{entries.first.anchor}"))
+    end
+
+    it 'offers the same entries as a feed, each linking to its anchor' do
+      get '/updates.xml'
+
+      expect(last_response.headers['content-type']).to start_with('application/rss+xml')
+      feed = last_response.body
+      expect(feed.scan('<item>').size).to eq(Ofpr::Changelog.entries.size)
+      expect(feed).to include("/updates.html##{Ofpr::Changelog.entries.first.anchor}</link>")
+      expect(feed).not_to include('href=&quot;/')
+    end
+
+    it 'keeps the changelog newest first' do
+      dates = Ofpr::Changelog.entries.map(&:date)
+      expect(dates).to eq(dates.sort.reverse)
+    end
+  end
 end

@@ -141,6 +141,11 @@ module Ofpr
 
     get(%r{/convert(?:\.html)?}) { convert }
 
+    get('/updates.xml') do
+      content_type 'application/rss+xml; charset=utf-8'
+      erb :updates_feed, layout: false
+    end
+
     get(%r{/updates(?:\.html)?}) { static_page(:updates, 'Updates') }
     get(%r{/history(?:\.html)?}) { static_page(:history, 'History') }
 
