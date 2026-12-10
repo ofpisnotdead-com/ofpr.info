@@ -58,6 +58,7 @@ module Ofpr
     INLINE_SPACE = /[\s\u0001]*[\n\u0001][\s\u0001]*/
     FOLLOWING_HEADING = HEADINGS.map { |tag| "following::#{tag}" }.join('|').freeze
     CLOAKED = /getElementById\('cloak([0-9a-f]+)'\)/
+    LINKED = /\[!\[[^\]]*\]\([^)]*\)\]\((?:<[^>]*>|[^)]*)\)|!\[[^\]]*\]\([^)]*\)|\[[^\]]*\]\((?:<[^>]*>|[^)]*)\)/
     LITERAL = /'([^']*)'/
     # One javascript assignment. A quoted piece is taken whole, because the entities
     # the address is spelled with are full of the semicolon that ends the statement.
@@ -309,9 +310,17 @@ module Ofpr
 
       # A picture in a row of values is a value: the flags under a Language label.
       def values(row, at)
-        kept = at.zero? || row.all?(&:last) ? row.reject(&:last) : row
-        kept.map(&:first)
+        return row.reject(&:last).map(&:first) if at.zero?
+        return [] if aside?(row)
+
+        row.map(&:first)
       end
+
+      # The buttons below the card: a row of pictures, or one cell spanning the row that
+      # holds nothing but links, a download button and its mirror beside it.
+      def aside?(row) = row.all?(&:last) || (row.size == 1 && links_only?(row.first.first))
+
+      def links_only?(text) = text.gsub(LINKED, '').delete('*_').gsub(/[[:space:]\u0001]/, '').empty?
 
       def apart(parts)
         @out << "\n\n" << parts.join("\n\n") << "\n\n" unless parts.empty?
@@ -330,7 +339,7 @@ module Ofpr
       def pictures(rows)
         first, *rest = rows
         [first.select(&:last).map(&:first),
-         rest.select { |row| row.all?(&:last) }.flat_map { |row| row.map(&:first) }]
+         rest.select { |row| aside?(row) }.flat_map { |row| row.map(&:first) }]
       end
 
       def grid(rows)
