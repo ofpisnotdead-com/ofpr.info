@@ -4,7 +4,7 @@
     <% shots.each do |shot| %><%== erb :_shot, locals: {shot: shot} %><% end %>
   </div>
   <% end %><% elsif block['type'] == 'download' %><div class="downloads">
-    <% block['links'].each do |link| %><%== erb :_download, locals: {link: link, size: nil} %><% end %>
+    <% distinct_links(block['links']).each do |link| %><%== erb :_download, locals: {link: link, size: nil} %><% end %>
   </div>
   <% elsif block['type'] == 'needs' %><%== erb :_needs, locals: {block: block} %>
   <% elsif block['type'] == 'video' %><div class="video">
@@ -23,7 +23,7 @@
       <% end %>
     </dl>
     <% unless block['downloads'].empty? %><div class="card__downloads downloads">
-      <% block['downloads'].each do |link| %><%== erb :_download, locals: {link: link, size: card_size(block)} %><% end %>
+      <% distinct_links(block['downloads']).each do |link| %><%== erb :_download, locals: {link: link, size: card_size(block)} %><% end %>
     </div>
     <% end %></div>
   <% end %><% end %>
