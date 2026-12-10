@@ -33,9 +33,11 @@ module Ofpr
       return Prose.plain(opening['markdown'], limit: 190) if opening
 
       card = blocks(article).find { |block| block['type'] == 'card' }
-      row = card && card['rows'].first
-      row && Prose.plain(row.join(' - '), limit: 190)
+      card && card_line(card['rows'].first)
     end
+
+    # A flag is all some cells hold, and a listing line has no room for a picture.
+    def card_line(row) = row && Prose.plain(row.map { Prose.plain(it) }.reject(&:empty?).join(' - '), limit: 190)
 
     # The picture a listing shows: the card's screenshot, or the first thumbnail that
     # is not one of the site's own separators.
