@@ -60,6 +60,10 @@ module Ofpr
       end
     end
 
+    # The old site linked a file from its button and again from its mirror, and both lead
+    # to the same file now.
+    def distinct_links(links) = links.uniq { |link| link['url'] }
+
     # A download in a card rarely says its own size, because the card already does.
     def card_size(block)
       at = block['labels'].index { |label| label.to_s.casecmp?('size') }
