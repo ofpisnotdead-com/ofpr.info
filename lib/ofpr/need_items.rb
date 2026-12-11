@@ -9,7 +9,8 @@ module Ofpr
     MIRROR = /(?:ftp|mirror)\s*#?\s*(\d)/i
     HOSTS = /\A(?:ftp|mirror)\s*#?\s*\d\z|\A(?:download|here|link)\z/i
     NOISE = /\A[\s*_+,&:-]+|[\s*_+,&:-]+\z/
-    LABEL_NOISE = /need'?s?\s*:|optional\s*:|download|\((?:ftp|mirror)\s*#?\s*\d\)|(?:ftp|mirror)\s*#?\s*\d/i
+    LABEL_NOISE = /need'?s?\s*:|addon'?s\s*:|optional\s*:|download|
+                   \((?:ftp|mirror)\s*\#?\s*\d\)|(?:ftp|mirror)\s*\#?\s*\d/ix
     NUMBERED = /\A(?:\d+\\?\.|[-*+])\s*/
     SKIPPED = /\A(?:or|and|update|none|\+)\z|\Aby\s/i
     FROM = /\s*\bfrom[\s*_]*\z/i

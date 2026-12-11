@@ -1,7 +1,13 @@
+require_relative 'card_fields'
+require_relative 'need_pages'
+
 module Ofpr
   # What the templates ask for: the blocks of a body, the pieces of a card, and the
   # small formatting the archive's data needs before it can be printed.
   module Presenter
+    include CardFields
+    include NeedPages
+
     def blocks(record) = record[:body_blocks] || []
 
     def author_link(article)
@@ -24,7 +30,7 @@ module Ofpr
 
     # A field holds a line, not a paragraph, so the wrapper kramdown puts round it
     # comes off; a link inside it survives.
-    def inline(markdown) = Prose.to_html(markdown).strip.sub(%r{\A<p>(.*)</p>\z}m, '\\1')
+    def inline(markdown) = Prose.to_html(literal(markdown)).strip.sub(%r{\A<p>(.*)</p>\z}m, '\\1')
 
     # Most addon entries are a card and nothing else, so when there is no prose the
     # card's own row says what the listing would otherwise leave blank.
@@ -54,28 +60,11 @@ module Ofpr
 
     def shown_pictures(pictures) = (pictures || []).reject { |shot| shot['decoration'] }
 
-    def card_fields(block)
-      block['rows'].flat_map do |row|
-        row.each_with_index.map { |value, at| [block['labels'][at], value] }
-      end
-    end
-
     # The old site linked a file from its button and again from its mirror, and both lead
     # to the same file now.
     def distinct_links(links) = links.uniq { |link| link['url'] }
 
-    # A download in a card rarely says its own size, because the card already does.
-    def card_size(block)
-      at = block['labels'].index { |label| label.to_s.casecmp?('size') }
-      at && block['rows'].first&.[](at)
-    end
-
     UNITS = {'k' => 1.0 / 1024, 'm' => 1.0, 'g' => 1024.0}.freeze
-
-    def needs_pages(items)
-      urls = items.filter_map { |item| item['url'] if item['kind'] == 'file' }
-      Article.pages_for(urls, besides: @article&.[](:url_path))
-    end
 
     def needs_items(items)
       found = Article.downloads_at(items.filter_map { |item| item['url'] if item['kind'] == 'page' })
@@ -118,9 +107,19 @@ module Ofpr
       found && (found[1].tr(',', '.').to_f * UNITS.fetch(found[2].to_s.downcase, 1.0 / 1024 / 1024))
     end
 
+    # Which mirror a link named is left out: they all lead to the same file server.
     def download_about(link, size = nil)
-      mirror = link['mirror'] && "FTP##{link['mirror']}"
-      [link['file'], link['size'] || size, mirror].reject { |part| part.to_s.empty? }.join(' - ')
+      [download_label(link), link['file'], link['size'] || size].reject { |part| part.to_s.empty? }.join(' - ')
+    end
+
+    LABEL_NOISE = /\A\W*addon'?s\s*:|\[[^\]]*\]|\((?:from\s+)?(?:ftp|mirror)\s*\#?\s*\d\)|
+                   \b(?:ftp|mirror)\s*\#?\s*\d\b|\bdown(?:load|olad|lod)\b/ix
+
+    # What the editor called the file, when that says more than the file's own name: a
+    # second build "for Ofp 1,46", an optional "Changeable IR signature".
+    def download_label(link)
+      label = link['label'].to_s.gsub(LABEL_NOISE, ' ').gsub(/\A[\s:,+-]+|[\s:,+-]+\z/, '').squeeze(' ')
+      label unless label.empty? || label.casecmp?(File.basename(link['file'].to_s, '.*'))
     end
 
     def date(time) = time&.strftime('%-d %B %Y')

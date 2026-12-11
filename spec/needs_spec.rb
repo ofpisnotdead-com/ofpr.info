@@ -140,4 +140,16 @@ RSpec.describe Ofpr::Needs do
     expect(needs(markdown).first[:items])
       .to match([a_hash_including(name: 'Farmland Objects', url: "#{files}/Fml.zip", alt: "#{files}/Fml2.zip")])
   end
+
+  it 'reads a list of files under a bare Addons label, and a list it is written into' do
+    listed = "**Addons:**  \n[Bas Air Weapons [789 KB]](#{files}/Bas_Airweap_V1_0.rar)  \n" \
+             "[Bas Pavehawks [8.82 MB]](#{files}/BAS_PH.rar)"
+
+    expect(names(listed)).to eq(['Bas Air Weapons', 'Bas Pavehawks'])
+    expect(names("[Addon's: Jam v2 [6 MB]](#{files}/JAM2.rar)")).to eq(['Jam v2'])
+  end
+
+  it 'leaves the plain list of what a pack contains under an Addons label as prose' do
+    expect(needs("*Addons:*\n\n- APACSNOW\n- BARACKEN ADDON 1.1")).to be_empty
+  end
 end

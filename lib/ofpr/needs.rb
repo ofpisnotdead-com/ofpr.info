@@ -4,12 +4,15 @@ module Ofpr
   module Needs
     LEAD = /(?:to run this \w+,?|for the [^:]{1,60}?,|objects|the \w+ will|edit:)[\s*_]+/i
     WORD = /(?:needed|required)\s+addons|addons\s+(?:needed|required)|need's|needed|needs|you\s+need|
-            requires|require|requirements|required/ix
+            requires|require|requirements|required|addon'?s/ix
+    CONTENTS = /\A[\s*_\[]*addon'?s[\s*_]*:/i
     EXTRA = /optional(?:\s+addons)?|recommend(?:ed|ations?)(?:\s+addons)?/i
     QUALIFIED = /(?:[\s*_]+(?:only|for|to|in|by)\b[a-z\s*_]{0,24}?)?/i
     MARKER = /\A[\s*_\[]*(?:#{LEAD})?(?:#{WORD}|#{EXTRA})#{QUALIFIED}[\s*_]*:[\s*_]*/i
     DECORATION = %r{\A(?:\s*!\[[^\]]*\]\(/ofpgm/images/[^)]*\)\s*)+\z}
     CONTINUES = /\A[\s*_]*[+,&]/
+    # A line whose last pack ends with the plus that joins the next, inside its label or after it.
+    TRAILING_PLUS = /\+[\s*_]*(?:\]\([^)]*\)[\s*_]*)?\z/
     STOPS = /\A[\s*_]*(?:source|thanks|credits?|change\s?log|note|features?|readme|install|known|enjoy|have\sfun|
             edit|update|links?\sfixed)\b/ix
     RULER = /\A(?:[-*_]\s*){3,}\z/
@@ -59,8 +62,14 @@ module Ofpr
 
       def block(markdown, in_link)
         found = NeedItems.of(in_link ? markdown : markdown.sub(MARKER, ''))
-        {type: 'needs', title: title(markdown), items: found, markdown: markdown} unless found.empty?
+        return if found.empty? || (contents?(markdown) && found.all? { |item| item[:kind] == 'plain' })
+
+        {type: 'needs', title: title(markdown), items: found, markdown: markdown}
       end
+
+      # A bare "Addons:" over a mission's links is what it needs; over a news item's
+      # plain list it is what a pack contains.
+      def contents?(markdown) = markdown[MARKER].to_s.match?(CONTENTS)
 
       def title(markdown)
         word = markdown[MARKER].to_s
@@ -75,8 +84,11 @@ module Ofpr
         head = lines.first.sub(MARKER, '')
         inline = !head.gsub(NOISE, '').empty?
         @style = download_style?(head)
-        [1 + lines.drop(1).take_while { |line| inline ? line.match?(CONTINUES) : listed?(line) }.size, inline]
+        own = lines.each_cons(2).take_while { |before, line| inline ? joined?(before, line) : listed?(line) }
+        [1 + own.size, inline]
       end
+
+      def joined?(before, line) = line.match?(CONTINUES) || before.match?(TRAILING_PLUS)
 
       # Paragraphs after it join the list the same way, an inline one only through those
       # that open with "+".

@@ -156,4 +156,10 @@ RSpec.describe Ofpr::Links do
 
     expect(described_class.repair(html)).to eq('<p>see <a href="/team.html">About us</a></p>')
   end
+
+  it 'gives a typed address its scheme and drops what was pasted in front of it' do
+    html = '<a href="/www.foxypro.dk/x.htm">a</a> <a href="/<br>http://membres.lycos.fr/y/">b</a>'
+
+    expect(repair(html)).to eq('<a href="http://www.foxypro.dk/x.htm">a</a> <a href="http://membres.lycos.fr/y/">b</a>')
+  end
 end

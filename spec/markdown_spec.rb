@@ -193,4 +193,12 @@ RSpec.describe Ofpr::Markdown do
   it 'gives up the emphasis marks around a heading as well' do
     expect(convert('<b><h3>Mission I.</h3></b>')).to eq('### Mission I.')
   end
+
+  it 'drops the backslash a form left in front of an apostrophe' do
+    expect(convert("People\\'s Army and Bratty\\&#39;s Corsair")).to eq("People's Army and Bratty's Corsair")
+  end
+
+  it 'keeps items written with no list around them, each ending in a break, as one list' do
+    expect(convert('Includes :<br><li>One<br><li>Two<br><li>Three<br>')).to eq("Includes :  \n\n- One\n- Two\n- Three")
+  end
 end
