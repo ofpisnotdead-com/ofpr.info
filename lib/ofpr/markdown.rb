@@ -1,4 +1,5 @@
 require 'nokogiri'
+require_relative 'orphan_items'
 require_relative 'prose'
 
 module Ofpr
@@ -65,7 +66,11 @@ module Ofpr
     ASSIGNED = /\s*=\s*((?:'[^']*'|[^;'])*)/
 
     class << self
-      def of(html) = Writer.new(dom(html)).call
+      def of(html) = Writer.new(dom(unslashed(html))).call
+
+      # Text pasted through a php form kept the backslash it escaped quotes with:
+      # `Bratty\'s`, `People\'s Army Studio`.
+      def unslashed(html) = html.to_s.gsub(/\\+(?='|&#0*39;|&apos;)/, '')
 
       # The body as a browser would hold it: the cloaking script run, the embeds and
       # form buttons reduced to the link and the picture they amount to, and the scripts
@@ -75,6 +80,7 @@ module Ofpr
         fragment = Nokogiri::HTML5.fragment(html.to_s)
         fragment.css('script').each { |script| uncloak(fragment, script) }
         name_anchors(fragment)
+        OrphanItems.list(fragment)
         fragment.css('embed', 'iframe').each { |node| as_link(node) }
         fragment.css('input').each { |node| as_picture(node) }
         fragment.css(*DROP).each(&:unlink)
@@ -289,9 +295,13 @@ module Ofpr
       end
 
       # A few bodies hold an `li` with no list around it, which is depth zero.
+      # A single break at the end of an item shows nothing, and written out it would leave a
+      # blank line that ends the list there. Two or more are a gap the author meant, often
+      # before a heading the unclosed item ran on into.
       def item(node, _name)
-        @out << "\n" << (INDENT * [@depth - 1, 0].max) << '- '
-        children(node)
+        text = inner(node)
+        text = text.sub(/\s*#{BREAK}\s*\z/o, '') if text.count(BREAK) == 1 && text.match?(/#{BREAK}\s*\z/o)
+        @out << "\n" << (INDENT * [@depth - 1, 0].max) << '- ' << text
       end
 
       # Nearly every table is the same addon card: a screenshot spanning the rows, two to

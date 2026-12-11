@@ -2,7 +2,8 @@
 # them at import. source: host, a copy already on files.ofpisnotdead.com under the
 # same file name; wayback, a copy recovered from the Wayback Machine and put up there;
 # video, the same film on a video site; hosted, a site rebuilt under /_hosted on ofpr.info;
-# site, a page of ofpr.info. Every target answered when this was written.
+# site, a page of ofpr.info; archive, the Wayback Machine's capture of a site from its own
+# years, where nothing else serves it. Every target answered when this was written.
 #
 # link	replacement	source
 http://ab.vj.free.fr/RUSSIA%20BETA%20VERSION%200.35_tm.zip	https://files.ofpisnotdead.com/files/ofpd/islands2/RUSSIA%20BETA%20VERSION%200.35_tm.zip	host
@@ -423,3 +424,11 @@ http://ofp.info/swissmod	/_hosted/swissmod/	hosted
 http://ofp.info/swissmod/	/_hosted/swissmod/	hosted
 http://ofp.info/imuc	/_hosted/imuc/	hosted
 http://ofp.info/imuc/	/_hosted/imuc/	hosted
+http://www.dkm-mod.mkdi.net/	https://web.archive.org/web/20031222084211/http://www.dkm-mod.mkdi.net/	archive
+http://www.dkm-mod.mkdi.net	https://web.archive.org/web/20031222084211/http://www.dkm-mod.mkdi.net/	archive
+http://www.concept-5.com/ballistic/	https://web.archive.org/web/20030207043546/http://www.concept-5.com/ballistic/	archive
+http://www.concept-5.com/ballistic	https://web.archive.org/web/20030207043546/http://www.concept-5.com/ballistic/	archive
+http://www.concept-5.com/ballistic/default.asp	https://web.archive.org/web/20030207043546/http://www.concept-5.com/ballistic/	archive
+http://membres.lycos.fr/swissmod/	/_hosted/swissmod/	hosted
+http://membres.lycos.fr/swissmod	/_hosted/swissmod/	hosted
+http://membres.lycos.fr/swissmod/swissmod.html	/_hosted/swissmod/	hosted

@@ -122,4 +122,33 @@ RSpec.describe Ofpr::Blocks do
 
     expect(convert(markdown).map { |block| block[:type] }).to eq(%w[prose gallery])
   end
+
+  it 'gives a download the size written beside it or on the line under it' do
+    url = 'https://files.ofpisnotdead.com/files/ofpd/x.zip'
+    beside = convert("[Download](#{url}) 7.07 MB").first
+    under = convert("[![](/ofpgm/images/download.jpg)](#{url})\n\n[402 kB]")
+
+    expect(beside[:links].first[:size]).to eq('7.07 MB')
+    expect(under.map { it[:type] }).to eq(['download'])
+    expect(under.first[:links].first[:size]).to eq('402 kB')
+  end
+
+  it 'keeps a screenshot that was the download button as a picture above the download' do
+    blocks = convert('[![](/ofpgm/rest/famas.jpg)](https://files.ofpisnotdead.com/files/ofpd/famas.zip)')
+
+    expect(blocks.map { it[:type] }).to eq(%w[gallery download])
+    expect(blocks.first[:pictures].first[:thumb]).to eq('/ofpgm/rest/famas.jpg')
+  end
+
+  it 'reads a file offered as a plus bullet as a download' do
+    block = convert('+ [Dustoff Hueys [1.8 MB]](https://files.ofpisnotdead.com/files/ofpd/CSJMedEvac.rar)').first
+
+    expect(block[:type]).to eq('download')
+  end
+
+  it 'unwraps a bracketed size in a card and leaves a bracketed name alone' do
+    card = convert("| Author | Size |\n| --- | --- |\n| **[HKCHK]** | **[1.07 MB]** |").first
+
+    expect(card[:rows]).to eq([['[HKCHK]', '1.07 MB']])
+  end
 end

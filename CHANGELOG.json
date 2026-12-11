@@ -1,5 +1,18 @@
 [
   {
+    "date": "2026-12-11",
+    "slug": "addon-and-mission-pages-read-as-written",
+    "title": "Addon and mission pages read as written",
+    "items": [
+      "Every addon, mission, patch and utility page was read against the page the old site served, and most of what read differently is fixed.",
+      "Download buttons say what the editor called the file, like a second build <em>for Ofp 1,46</em> or an optional <em>Changeable IR signature</em>, and no longer end in \"FTP#1\": every mirror leads to the same file server now.",
+      "Missions whose list of addons was headed \"Addons:\" show it as the Needed box. An addon page link there leads to the addon or its release, not to another mission that happened to carry the file.",
+      "The 71 campaign cards label their fields, author names like <em>#TMO#</em> and <em>{B|o|G}</em> show as written, cards with Czech labels give the size on their button, and screenshots that were the download button are shown again.",
+      "Links typed without their <em>http://</em> lead to their sites, and names like <em>Bratty's</em> lost the backslash a form had left in them.",
+      "Links to the sites of DKM Mod and Ballistic Addon Studios lead to the Internet Archive's copy from their years, and Swiss Mod's old address to <a href=\"/_hosted/swissmod/\">its rebuilt site</a>."
+    ]
+  },
+  {
     "date": "2026-12-10",
     "slug": "nine-more-sites-ofp-info-hosted",
     "title": "Nine more sites OFP.info hosted",

@@ -211,7 +211,7 @@ RSpec.describe 'the site', type: :request do
       get '/1-a-thing'
 
       expect(last_response.body).to include('class="download"')
-      expect(last_response.body).to include('x.rar - FTP#1')
+      expect(last_response.body).to include('<span class="download__about">x.rar</span>')
       expect(last_response.body).not_to include('downloadftp1.jpg')
     end
 

@@ -1,4 +1,5 @@
 require 'cgi'
+require_relative 'typed_links'
 
 module Ofpr
   # The download host the articles were written against, ftp.armedassault.info, is gone.
@@ -56,8 +57,8 @@ module Ofpr
 
     class << self
       def repair(html)
-        text = Withdrawn.without_pictures(replace(unmangle(trim(html.to_s)))).gsub(DEAD, LIVE).gsub(INSECURE, SECURE)
-        drop_duplicate_pointers(move(text))
+        text = Withdrawn.without_pictures(replace(unmangle(TypedLinks.repair(trim(html.to_s)))))
+        drop_duplicate_pointers(move(text.gsub(DEAD, LIVE).gsub(INSECURE, SECURE)))
       end
 
       # The match is taken whole first: reading the url with another pattern would

@@ -1,6 +1,7 @@
 require 'uri'
 require_relative 'galleries'
 require_relative 'links'
+require_relative 'loose_downloads'
 require_relative 'needs'
 require_relative 'paragraph'
 require_relative 'youtube'
@@ -25,7 +26,7 @@ module Ofpr
     DECORATION = %r{\A/ofpgm/images/}
     SIZE = /\[\s*([\d.,]+\s*[kKmMgG]?B)\s*\]/
     MIRROR = /(?:ftp|mirror)\s*#?\s*(\d)/i
-    WRAPPED = /\A\[([^\[\]]*)\]\z/
+    WRAPPED = /\A\[\s*([\d.,]*\s*[kKmMgG]?[bB])\s*\]\z/
     BOLD = '**'.freeze
     EMPHASIS_MARKS = /[*_]+/
 
@@ -33,7 +34,7 @@ module Ofpr
       def of(markdown)
         chunks = Needs.group(markdown.to_s.split(BLANK).map(&:strip).reject(&:empty?))
         pieces = chunks.flat_map { |chunk| chunk.is_a?(Hash) ? [chunk] : pieces(chunk) }
-        blocks = join(pieces.map { |piece| piece.is_a?(Hash) ? piece : block(piece) })
+        blocks = LooseDownloads.attach(join(pieces.flat_map { |piece| piece.is_a?(Hash) ? [piece] : block(piece) }))
         Youtube.after_sentences(Galleries.merge(blocks))
       end
 
@@ -47,10 +48,10 @@ module Ofpr
 
       def block(chunk)
         return card(chunk) if chunk.match?(TABLE)
-        return prose(chunk) unless bare?(chunk)
+        return prose(chunk) unless LooseDownloads.bare?(chunk)
 
         parts = elements(chunk)
-        return download(parts) if parts.all? { |part| download?(part) }
+        return LooseDownloads.of(download(parts), parts, chunk) if parts.all? { |part| download?(part) }
         return gallery(parts) if parts.all? { |part| picture?(part) }
 
         prose(chunk)
@@ -78,9 +79,6 @@ module Ofpr
       end
 
       def prose(chunk) = {type: 'prose', markdown: chunk}
-
-      # Nothing but links and pictures, give or take the emphasis wrapped round them.
-      def bare?(chunk) = chunk.gsub(ELEMENT, '').gsub(EMPHASIS_MARKS, '').strip.empty?
 
       def gallery(parts) = {type: 'gallery', pictures: parts.map { |part| picture(part) }}
 
