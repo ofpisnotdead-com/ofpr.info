@@ -1,6 +1,16 @@
 [
   {
     "date": "2026-12-11",
+    "slug": "a-page-of-the-rescued-sites",
+    "title": "A page of the rescued sites",
+    "items": [
+      "<a href=\"/rescued-sites.html\">Rescued sites</a> lists all 20 sites of mods, addon makers and guides that OFP.info hosted and that are served here again, each with its own button, its years, its old address and how much of it survives.",
+      "Where a site's layout was kept nowhere and had to be redrawn, as on Tales of War, VIT Labs, Marss911's site and the Iraqi Mod, the page says so.",
+      "The footer keeps six of their buttons and links the rest."
+    ]
+  },
+  {
+    "date": "2026-12-11",
     "slug": "addon-and-mission-pages-read-as-written",
     "title": "Addon and mission pages read as written",
     "items": [

@@ -40,6 +40,7 @@ COPY --chown=ofpr:ofpr db/replaced_links.tsv db/replaced_links.tsv
 COPY --chown=ofpr:ofpr db/moved_downloads.tsv db/moved_downloads.tsv
 COPY --chown=ofpr:ofpr db/hosted db/hosted
 COPY --chown=ofpr:ofpr CHANGELOG.json CHANGELOG.json
+COPY --chown=ofpr:ofpr db/rescued_sites.json db/rescued_sites.json
 
 USER ofpr
 EXPOSE 9292

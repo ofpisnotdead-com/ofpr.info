@@ -262,6 +262,22 @@ RSpec.describe 'the site', type: :request do
     end
   end
 
+  describe 'the rescued sites' do
+    it 'lists every rescued site with how much of it survives' do
+      get '/rescued-sites.html'
+
+      expect(last_response.status).to eq(200)
+      expect(last_response.body)
+        .to include('href="/_hosted/swissmod/"', 'Layout redrawn', 'href="/_hosted/ofpforum/forum/"')
+    end
+
+    it 'shows a few of them in the footer and links the rest' do
+      get '/rescued-sites'
+
+      expect(last_response.body).to include('alt="BWMod"', "All #{Ofpr::RescuedSites.all.size} sites")
+    end
+  end
+
   describe 'an author' do
     it 'lists every story the author wrote, linked from each byline' do
       insert_article(id: 1, url_path: '/1-a', title: 'By the killer', author: 'Serial_Killer')

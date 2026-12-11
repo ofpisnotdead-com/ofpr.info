@@ -7,6 +7,9 @@ require_relative 'expansion'
 require_relative 'authors'
 
 module Ofpr
+  # Pages written as templates rather than kept in the database, by view and title.
+  STATIC_PAGES = {history: 'History', rescued_sites: 'Rescued sites'}.freeze
+
   class App < Sinatra::Base
     ARTICLE_TAIL = %r{\d+-[^/]*\z}
     # Sinatra anchors a route pattern itself, so this carries no \A or \z.
@@ -147,7 +150,7 @@ module Ofpr
     end
 
     get(%r{/updates(?:\.html)?}) { static_page(:updates, 'Updates') }
-    get(%r{/history(?:\.html)?}) { static_page(:history, 'History') }
+    STATIC_PAGES.each { |view, title| get(%r{/#{view.to_s.tr('_', '-')}(?:\.html)?}) { static_page(view, title) } }
 
     get('/dead-links.tsv') do
       send_file DeadLinks.file, type: 'text/tab-separated-values;charset=utf-8',
@@ -227,7 +230,7 @@ module Ofpr
 
     def static_page(view, title)
       @page_title = title
-      @canonical = "/#{view}"
+      @canonical = "/#{view.to_s.tr('_', '-')}"
       erb view
     end
 

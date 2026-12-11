@@ -1,0 +1,146 @@
+{
+  "states": {
+    "complete": "Complete",
+    "most": "Most of it",
+    "partial": "Parts lost",
+    "redrawn": "Layout redrawn",
+    "fragment": "A fragment"
+  },
+  "groups": [
+    {
+      "title": "Mods",
+      "sites": [
+        {
+          "slug": "bwmod", "name": "BWMod", "years": "2003-2007", "address": "ofp.gamepark.cz/_hosted/bwmod",
+          "banner": {"src": "/ofpgm/rest/sitebanners/bwmod.jpg", "width": 90, "height": 30}, "footer": true,
+          "state": "most",
+          "summary": "The Bundeswehr mod in its 2006 design: news, projects, team, FAQ, downloads and its forum, read only."
+        },
+        {
+          "slug": "lib4145", "name": "Liberation 1941-1945", "years": "2004-2008", "address": "ofp.gamepark.cz/_hosted/lib4145",
+          "banner": {"src": "/ofpgm/rest/modbanners/libbanner.gif", "width": 88, "height": 33}, "footer": true,
+          "state": "most",
+          "summary": "The Russian WW2 mod: news, archive, team, art and 18 downloads, the installer and its update among them."
+        },
+        {
+          "slug": "swissmod", "name": "Swiss Mod", "years": "2004-2005", "address": "ofp.info/swissmod",
+          "banner": {"src": "/ofpgm/rest/modbanners/swissmod.gif", "width": 88, "height": 31}, "footer": true,
+          "state": "most",
+          "summary": "The Swiss forces mod, with its phpBB forum read only: 170 topics with their posts."
+        },
+        {
+          "slug": "pedagnemod", "name": "Pedagne Mod", "years": "2004-2007", "address": "ofp.gamepark.cz/_hosted/pedagnemod",
+          "banner": {"src": "/ofpgm/rest/modbanners/pedagne.jpg", "width": 88, "height": 33},
+          "state": "complete",
+          "summary": "The Italian forces mod, with its island, addons, missions and all 34 downloads."
+        },
+        {
+          "slug": "ophusky", "name": "Operation Husky", "years": "2004-2006", "address": "ofp.gamepark.cz/_hosted/ophusky",
+          "banner": {"src": "/ofpgm/rest/modbanners/itaww2.jpg", "width": 88, "height": 33},
+          "state": "partial",
+          "summary": "The Italian WW2 mod: its news and galleries, thinner, as most of its screenshots were never captured."
+        },
+        {
+          "slug": "g8", "name": "G8: Urban War", "years": "2004-2005", "address": "ofp.gamepark.cz/g8",
+          "banner": {"src": "/ofpgm/rest/sitebanners/g8.gif", "width": 88, "height": 31},
+          "state": "partial",
+          "summary": "An urban combat mod: news, information, downloads and team, in its original frames."
+        },
+        {
+          "slug": "awol", "name": "Tales of War", "years": "2004", "address": "flashpoint.gamezone.cz/_hosted/awol",
+          "banner": {"src": "/ofpgm/rest/modbanners/TOW-BUT.jpg", "width": 90, "height": 30},
+          "state": "redrawn",
+          "summary": "The team behind Global Incidents and Joint Command, before it moved to ofpcentral. Its banners and menu were never captured and are redrawn in the team's own style."
+        },
+        {
+          "slug": "imuc", "name": "Iraqi Mod: Unforeseen Circumstances", "years": "2004-2006", "address": "ofp.info/imuc",
+          "state": "redrawn",
+          "summary": "The Iraqi forces mod and its island: news with screenshots, FAQ, demo and team. Some menu buttons are redrawn."
+        },
+        {
+          "slug": "whitenight", "name": "Operation White Night", "years": "2001-2004", "address": "ofp.info/whitenight",
+          "banner": {"src": "/ofpgm/rest/sitebanners/whitenight.gif", "width": 88, "height": 31},
+          "state": "fragment",
+          "summary": "A Swedish \"what if\" campaign mod: its farewell of 2004 and the text of its first site from 2001."
+        }
+      ]
+    },
+    {
+      "title": "Addon makers",
+      "sites": [
+        {
+          "slug": "mapfact", "name": "Mapfact.net", "years": "2002-2008", "address": "mapfact.net",
+          "banner": {"src": "/ofpgm/rest/sitebanners/mapfact.jpg", "width": 90, "height": 30}, "footer": true,
+          "state": "most",
+          "summary": "The German mission and addon site that hosted RHS: news, missions, addons, tools and over 200 downloads, and its first 2002 design."
+        },
+        {
+          "slug": "vit", "name": "VIT Labs", "years": "2004-2005", "address": "ofp.info/vit",
+          "banner": {"src": "/ofpgm/rest/modbanners/Vit.jpg", "width": 95, "height": 33},
+          "state": "redrawn",
+          "summary": "Vit's aircraft and helicopters, with 18 of the installers. The page titles are redrawn from the one that survived."
+        },
+        {
+          "slug": "marcel", "name": "Marss911's site", "years": "2002-2004", "address": "ofp.info/marcel",
+          "banner": {"src": "/ofpgm/rest/modbanners/MarssMainPage.gif", "width": 90, "height": 30},
+          "state": "redrawn",
+          "summary": "Marcel's WW2 addons and his work for Invasion 1944, in all three of his designs. Most of their frames and menus are redrawn."
+        },
+        {
+          "slug": "pcverden", "name": "OFP High Command", "years": "2002-2004", "address": "ofp.gamepark.cz/_hosted/pcverden",
+          "banner": {"src": "/ofpgm/rest/sitebanners/pcverden.gif", "width": 90, "height": 30},
+          "state": "most",
+          "summary": "pcverden's mission and addon site, with 180 downloads, many of them found again in other archives."
+        },
+        {
+          "slug": "mehanic", "name": "Mehanic's cars", "years": "2002-2004", "address": "ofp.info/mehanic",
+          "state": "partial",
+          "summary": "Civilian cars for OFP, from the Audi 80 to the Ferrari 355. Most of the car pictures were never captured."
+        },
+        {
+          "slug": "john", "name": "John's addons", "years": "2004", "address": "ofp.info/john",
+          "state": "partial",
+          "summary": "German WW2 armour: the Jagdpanzer, the M10 Wolverine and an Ardennes pack. The page backgrounds are lost."
+        }
+      ]
+    },
+    {
+      "title": "Guides and tools",
+      "sites": [
+        {
+          "slug": "theofpfaq", "name": "The Avon Lady's OFP FAQ", "years": "2001-2004", "address": "ofp.gamepark.cz/_hosted/theofpfaq",
+          "banner": {"src": "/ofpgm/rest/sitebanners/avonlogo.gif", "width": 90, "height": 30}, "footer": true,
+          "state": "complete",
+          "summary": "The long-running answers to everything about playing Operation Flashpoint."
+        },
+        {
+          "slug": "ofpmm", "name": "OFP Movie Makers", "years": "2002-2004", "address": "ofp.gamepark.cz/_hosted/ofpmm",
+          "banner": {"src": "/ofpgm/rest/sitebanners/ofpmm.gif", "width": 90, "height": 30},
+          "state": "complete",
+          "summary": "Tutorials and news for making films with the game's engine."
+        },
+        {
+          "slug": "brsseb", "name": "brsseb's tutorials", "years": "2003", "address": "ofp.gamepark.cz/_hosted/brsseb",
+          "state": "complete",
+          "summary": "Step-by-step addon making lessons, with their example files."
+        }
+      ]
+    },
+    {
+      "title": "Communities",
+      "sites": [
+        {
+          "slug": "tiscali", "name": "The Czech Flashpoint section", "years": "2001-2008", "address": "games.tiscali.cz/flashpoint",
+          "banner": {"src": "/ofpgm/rest/sitebanners/tiscali.gif", "width": 88, "height": 33}, "footer": true,
+          "state": "complete",
+          "summary": "The Czech site, in Czech: news, articles, tutorials, the scripting manual, 396 mission pages and the home of the CSLA addon."
+        },
+        {
+          "slug": "ofpforum", "name": "The OFP.info forum", "years": "2002-2007", "address": "ofp.info/forum", "path": "/_hosted/ofpforum/forum/",
+          "state": "fragment",
+          "summary": "166 topics of the more than 20,000 the board held, with the forums of the mods and sites it hosted."
+        }
+      ]
+    }
+  ]
+}

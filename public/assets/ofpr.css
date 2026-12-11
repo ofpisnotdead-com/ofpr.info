@@ -890,6 +890,45 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.25; mar
 .footer a { color: rgba(255, 255, 255, .8); }
 .footer a:hover { color: #fff; }
 
+/* the rescued sites: each site's own 88x31 button beside what it was and how much of it survives */
+.rescued__list { display: grid; gap: calc(var(--space) * 4); list-style: none; margin: calc(var(--space) * 3) 0 0; padding: 0; }
+.rescued__site { align-items: flex-start; display: flex; gap: calc(var(--space) * 3); }
+.rescued__button { flex: 0 0 96px; }
+.rescued__button img { display: block; image-rendering: pixelated; }
+.rescued__badge {
+  align-items: center;
+  background: var(--ink-900);
+  color: #fff;
+  display: flex;
+  font: 600 9px/1.1 var(--sans);
+  height: 31px;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0 4px;
+  text-align: center;
+  text-transform: uppercase;
+  width: 88px;
+}
+.rescued__text { min-width: 0; }
+.rescued__text p { margin: 0; }
+.rescued__name { font-weight: 600; }
+.rescued__meta { color: var(--text-muted); font-size: .85em; }
+.rescued__summary { margin-top: calc(var(--space) * 1) !important; }
+.rescued__state {
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font: 600 10px/1 var(--sans);
+  margin-left: calc(var(--space) * 1);
+  padding: 2px 6px;
+  text-transform: uppercase;
+  vertical-align: 2px;
+  white-space: nowrap;
+}
+.rescued__state--complete, .rescued__state--most { color: #3d6b2c; }
+.rescued__state--partial { color: #8a6a12; }
+.rescued__state--redrawn { color: #8a4a12; }
+.rescued__state--fragment { color: #8a2a2a; }
+
 /* 12 ---- the picture viewer ------------------------------------------------ */
 
 /* The picture, and as little else as will still work. The only thing here that says
