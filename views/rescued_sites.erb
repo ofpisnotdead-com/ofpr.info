@@ -1,0 +1,23 @@
+<% sites = Ofpr::RescuedSites.all %><div class="panel rescued">
+  <h1 class="article__title listing__title">Rescued sites</h1>
+  <p class="updates__lede">OFP.info hosted the sites of mods, addon makers and guides beside its
+    own. When it closed, they went with it. These <%= sites.size %> are rebuilt from what the
+    Internet Archive and other archives kept of them, at their old addresses' paths, and the
+    stories that linked them lead there again. Where a picture of a site's layout was kept
+    nowhere, the page says so.</p>
+
+  <% Ofpr::RescuedSites.groups.each do |title, group| %>
+    <h2 class="stock__title"><%= title %></h2>
+    <ul class="rescued__list">
+      <% group.each do |site| %><li class="rescued__site">
+        <a class="rescued__button" href="<%= site.url %>"><% if site.banner %><img src="<%= asset(site.banner['src']) %>" width="<%= site.banner['width'] %>" height="<%= site.banner['height'] %>" alt="" loading="lazy"><% else %><span class="rescued__badge"><%= site.name %></span><% end %></a>
+        <div class="rescued__text">
+          <p class="rescued__name"><a href="<%= site.url %>"><%= site.name %></a>
+            <span class="rescued__state rescued__state--<%= site.state %>"><%= Ofpr::RescuedSites.state(site.state) %></span></p>
+          <p class="rescued__meta"><%= site.years %> &middot; <code><%= site.address %></code></p>
+          <p class="rescued__summary"><%= site.summary %></p>
+        </div>
+      </li>
+      <% end %></ul>
+  <% end %>
+</div>
