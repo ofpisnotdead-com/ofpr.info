@@ -5,12 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><%= page_title %></title>
   <meta name="description" content="<%= share_description %>">
-  <link href="<%= canonical %>" rel="canonical">
-  <meta property="og:site_name" content="OFP.info 3.0">
+  <% if status == 200 %><link href="<%= absolute(canonical) %>" rel="canonical">
+  <% end %><meta property="og:site_name" content="OFP.info 3.0">
   <meta property="og:type" content="<%= share_type %>">
   <meta property="og:title" content="<%= share_title %>">
   <meta property="og:description" content="<%= share_description %>">
-  <meta property="og:url" content="<%= absolute(canonical) %>">
+  <% if status == 200 %><meta property="og:url" content="<%= absolute(canonical) %>">
+  <% end %>
   <meta property="og:image" content="<%= share_image %>">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/images/favicon.ico" sizes="32x32">

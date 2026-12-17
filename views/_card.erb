@@ -1,5 +1,5 @@
 <article class="item">
-  <% shot = first_picture(article) %><a class="item__shot" href="<%= page_url(article[:url_path]) %>">
+  <% shot = first_picture(article) %><a class="item__shot" href="<%= page_url(article[:url_path]) %>" tabindex="-1" aria-hidden="true">
     <% if missing_picture?(shot) %><%== erb :_missing %><% else %><img src="<%= asset(shot['thumb']) %>" alt="" loading="lazy"><% end %>
   </a>
   <div class="item__text">

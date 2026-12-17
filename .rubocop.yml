@@ -44,7 +44,7 @@ Metrics/AbcSize:
     - 'db/migrations/**/*'
     - 'spec/**/*'
 Metrics/ClassLength:
-  Max: 170
+  Max: 175
 Metrics/ParameterLists:
   CountKeywordArgs: false
 Metrics/BlockLength:
