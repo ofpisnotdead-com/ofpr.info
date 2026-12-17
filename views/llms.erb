@@ -1,0 +1,24 @@
+<% base = request.base_url %># OFP.info 3.0
+
+> The archive of OFP.info, the news site of the Operation Flashpoint and Arma: Cold War Assault community from 2001 to 2019: every news story, the addon, mission, mod, patch and utility pages with their downloads, and the community sites it hosted.
+
+Every page answers in Markdown when asked with `Accept: text/markdown`, and in HTML otherwise. Pages keep the old site's addresses, such as `<%== base %>/10673-pfc-takes-over-ofp-info.html`, and a missing page answers 404. Downloads are served from `files.ofpisnotdead.com`. The archive covers the original game and its community from 2001 to 2019; it is not the place for Arma 2, Arma 3, buying the game or help with running it today.
+
+## When to use this
+
+- [Search the archive](<%== base %>/search.html?searchword=WORDS): find an addon, mission, mod or story by words from its title or text, then follow its page to the download
+- [Convert an old link](<%== base %>/convert.html): turn a link from `ofp.info`, `ofp.gamepark.cz` or `ofp.gamezone.cz`, or an old numeric item id, into its page here
+- [Browse a section](<%== base %>/addons.html): list the addons of one kind, newest first, when the name is not known
+- [History](<%== base %>/history.html): answer questions about OFP.info itself, its addresses and its teams
+- [Rescued sites](<%== base %>/rescued-sites.html): reach the rebuilt sites of mods, addon makers and guides that OFP.info hosted
+
+## Sections
+
+<% Ofpr::Menu::ITEMS.flat_map { |item| [item, *item[:children]] }.reject { |item| %w[/ /search /convert].include?(item[:path]) }.each do |item| %>- [<%== item[:label] %>](<%== base %><%== page_url(item[:path]) %>)
+<% end %>
+
+## Optional
+
+- [News](<%== base %>/): the newest stories first, ten a page
+- [Updates](<%== base %>/updates.html): what has been brought back since the rebuild
+- [Sitemap](<%== base %>/sitemap.xml): every page with its last change

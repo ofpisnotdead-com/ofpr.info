@@ -27,7 +27,7 @@
       .menu__burger { display: none !important; }
     }
   </style></noscript>
-  <% if structured_data? %><script type="application/ld+json"><%== ld_json %></script>
+  <% structured_data.each do |block| %><script type="application/ld+json"><%== block.to_json %></script>
   <% end %></head>
 <body>
 
