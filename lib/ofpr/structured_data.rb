@@ -34,6 +34,34 @@ module Ofpr
       end
     end
 
+    # Who stands behind the site, for a reader that wants to know what it is.
+    class Organization
+      TOPICS = ['Operation Flashpoint', 'Arma: Cold War Assault', 'Operation Flashpoint addons',
+                'Operation Flashpoint missions', 'Operation Flashpoint mods'].freeze
+
+      def initialize(base_url, description, repo)
+        @base_url = base_url
+        @description = description
+        @repo = repo
+      end
+
+      def to_json(*)
+        JSON.pretty_generate(
+          '@context' => 'https://schema.org',
+          '@type' => 'Organization',
+          'name' => SITE,
+          'alternateName' => %w[OFP.info OFPR.info],
+          'url' => "#{@base_url}/",
+          'logo' => "#{@base_url}/images/banner.png",
+          'description' => @description,
+          'knowsAbout' => TOPICS,
+          'sameAs' => [@repo],
+          'contactPoint' => {'@type' => 'ContactPoint', 'contactType' => 'customer support',
+                             'url' => "#{@repo}/issues/new"}
+        )
+      end
+    end
+
     def initialize(article)
       @article = article
     end

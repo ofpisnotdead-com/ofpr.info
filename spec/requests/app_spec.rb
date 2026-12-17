@@ -505,12 +505,68 @@ RSpec.describe 'the site', type: :request do
       expect(last_response.body).not_to include('/search')
     end
 
+    it 'tells machines who runs the site and where to reach them' do
+      get '/'
+
+      expect(last_response.body).to include('"@type": "Organization"')
+      expect(last_response.body).to include('"url": "https://github.com/ofpisnotdead-com/ofpr.info/issues/new"')
+    end
+
+    it 'tells agents when the archive is the right place to look' do
+      get '/llms.txt'
+
+      expect(last_response.content_type).to start_with('text/plain')
+      expect(last_response.body).to start_with("# OFP.info 3.0\n\n> ")
+      expect(last_response.body).to include('## When to use this')
+      expect(last_response.body).to include('- [Weapons](http://example.org/addons/weapons.html)')
+    end
+
     it 'keeps the sitemap it rendered rather than asking the database again' do
       get '/sitemap.xml'
       insert_article(id: 7, url_path: '/7-later')
       get '/sitemap.xml'
 
       expect(last_response.body).not_to include('7-later')
+    end
+  end
+
+  describe 'answering in markdown' do
+    def markdown(path) = get(path, {}, {'HTTP_ACCEPT' => 'text/markdown'})
+
+    it 'answers the front page in markdown when asked' do
+      insert_article(id: 1, url_path: '/1-a-thing', title: 'A thing', published_at: Time.utc(2004, 3, 7))
+
+      markdown '/'
+
+      expect(last_response.content_type).to eq('text/markdown; charset=utf-8')
+      expect(last_response.headers['Vary']).to eq('Accept')
+      expect(last_response.body).to start_with('# OFP.info 3.0 - News')
+      expect(last_response.body).to include('- [A thing](http://example.org/1-a-thing.html) - 7 March 2004')
+    end
+
+    it 'still sends a browser html, and says the answer depends on what was asked' do
+      get '/', {}, {'HTTP_ACCEPT' => 'text/html,application/xhtml+xml,*/*;q=0.8'}
+
+      expect(last_response.content_type).to start_with('text/html')
+      expect(last_response.headers['Vary']).to eq('Accept')
+    end
+
+    it 'answers an article with the markdown its body was ported to' do
+      insert_article(id: 2, url_path: '/2-b', title: 'B', author: 'Bojler', body_html: '<p>The <b>body</b>.</p>')
+
+      markdown '/2-b.html'
+
+      expect(last_response.body).to start_with("# B\n\n")
+      expect(last_response.body).to include('by Bojler')
+      expect(last_response.body).to include('The **body**.')
+    end
+
+    it 'keeps a missing page a 404, with a way on in markdown' do
+      markdown '/no-such-page'
+
+      expect(last_response.status).to eq(404)
+      expect(last_response.content_type).to eq('text/markdown; charset=utf-8')
+      expect(last_response.body).to include('[sitemap](http://example.org/sitemap.xml)')
     end
   end
 

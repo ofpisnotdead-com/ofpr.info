@@ -5,6 +5,7 @@ require_relative 'redirects'
 require_relative 'presenter'
 require_relative 'expansion'
 require_relative 'authors'
+require_relative 'agent_markdown'
 
 module Ofpr
   # Pages written as templates rather than kept in the database, by view and title.
@@ -42,7 +43,7 @@ module Ofpr
       set :dump_errors, true
     end
 
-    helpers Redirects, Presenter, Expansion, Authors
+    helpers Redirects, Presenter, Expansion, Authors, AgentMarkdown
 
     helpers do
       def pager(base, start, total) = Pager.new(listing_base(base), start, total, per_page: per_page)
@@ -120,9 +121,7 @@ module Ofpr
 
       def absolute(url) = url.start_with?('http') ? url : "#{request.base_url}#{url}"
 
-      def ld_json = (@website || StructuredData.new(@article || @page)).to_json
-
-      def structured_data? = !(@website || @article || @page).nil?
+      def structured_data = @identity || [@article || @page].compact.map { |record| StructuredData.new(record) }
 
       # The page being reported on, so a report says which one it is about.
       def issue_url
@@ -154,6 +153,7 @@ module Ofpr
     STATIC_PAGES.each { |view, title| get(%r{/#{view.to_s.tr('_', '-')}(?:\.html)?}) { static_page(view, title) } }
 
     get('/robots.txt') { [200, {'content-type' => 'text/plain; charset=utf-8'}, Sitemap.robots(request.base_url)] }
+    get('/llms.txt') { [200, {'content-type' => 'text/plain; charset=utf-8'}, erb(:llms, layout: false)] }
     get('/sitemap.xml') { [200, XML, Sitemap.cached(request.base_url) { erb(:sitemap, layout: false) }] }
 
     get('/dead-links.tsv') do
@@ -195,7 +195,7 @@ module Ofpr
       content_type :html
       # Whatever the route made of the url before it gave up is not a page name.
       @page_title = 'Page not found'
-      erb :not_found
+      respond(:not_found) { not_found_markdown }
     end
 
     error do
@@ -211,11 +211,12 @@ module Ofpr
       @page_title = 'News'
       @canonical = '/'
       @nav_path = '/'
-      @website = StructuredData::WebSite.new(request.base_url, DESCRIPTION)
+      @identity = [StructuredData::WebSite.new(request.base_url, DESCRIPTION),
+                   StructuredData::Organization.new(request.base_url, DESCRIPTION, REPO)]
       @articles = Article.river(start: @start, per_page: per_page)
       @total = Article.count
       @pager_base = '/'
-      erb :listing
+      respond(:listing) { listing_markdown }
     end
 
     def search
@@ -243,7 +244,7 @@ module Ofpr
       @page_title = @page[:title]
       @canonical = @page[:url_path]
       @meta_description = @page[:description]
-      erb :page
+      respond(:page) { record_markdown(@page) }
     end
 
     def serve_article(url_path)
@@ -254,7 +255,7 @@ module Ofpr
       @page_title = @article[:title]
       @canonical = @article[:url_path]
       @meta_description = @article[:description]
-      erb :article
+      respond(:article) { record_markdown(@article) }
     end
 
     def serve_section(name)
@@ -266,7 +267,7 @@ module Ofpr
       return serve_group("/#{name}") if @total.zero?
 
       @pager_base = "/#{name}.html"
-      erb :listing
+      respond(:listing) { listing_markdown }
     end
 
     # A heading the sections hang under rather than a section of its own.
@@ -276,7 +277,7 @@ module Ofpr
       @page_title = Menu.label(path)
       @canonical = path
       @nav_path = path
-      erb :group
+      respond(:group) { group_markdown }
     end
   end
 end
