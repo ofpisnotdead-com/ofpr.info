@@ -443,7 +443,7 @@ RSpec.describe 'the site', type: :request do
 
       get '/'
 
-      expect(last_response.body).to include('<link href="/" rel="canonical"')
+      expect(last_response.body).to include('<link href="http://example.org/" rel="canonical"')
     end
 
     it 'still answers without the suffix' do
@@ -462,6 +462,55 @@ RSpec.describe 'the site', type: :request do
       expect(last_response.status).to eq(404)
       expect(last_response.body).to include('Nothing at that address')
       expect(last_response.body).to include('action="/search.html"')
+    end
+
+    it 'names no canonical page for an address that is not one' do
+      get '/robots-old.txt'
+
+      expect(last_response.body).not_to include('rel="canonical"')
+      expect(last_response.body).not_to include('og:url')
+    end
+  end
+
+  describe 'what crawlers read' do
+    before { Ofpr::Sitemap.clear }
+
+    it 'heads the front page and describes the site to machines' do
+      insert_article(id: 1, url_path: '/1-a', title: 'An item')
+
+      get '/'
+
+      expect(last_response.body).to include('<h1 class="visually-hidden">OFP.info 3.0 - News</h1>')
+      expect(last_response.body).to include('"@type": "WebSite"')
+      expect(last_response.body).to include('http://example.org/search.html?searchword={search_term_string}')
+    end
+
+    it 'points robots at the sitemap' do
+      get '/robots.txt'
+
+      expect(last_response.content_type).to start_with('text/plain')
+      expect(last_response.body).to include('Sitemap: http://example.org/sitemap.xml')
+    end
+
+    it 'lists the listings and every article in the sitemap' do
+      insert_article(id: 2232, url_path: '/addons/aircrafts/2232-franze', section: 'addons/aircrafts',
+        modified_at: Time.utc(2005, 6, 1))
+
+      get '/sitemap.xml'
+
+      expect(last_response.body).to include('<loc>http://example.org/</loc>')
+      expect(last_response.body).to include('<loc>http://example.org/addons/aircrafts.html</loc>')
+      expect(last_response.body)
+        .to include('<loc>http://example.org/addons/aircrafts/2232-franze.html</loc><lastmod>2005-06-01</lastmod>')
+      expect(last_response.body).not_to include('/search')
+    end
+
+    it 'keeps the sitemap it rendered rather than asking the database again' do
+      get '/sitemap.xml'
+      insert_article(id: 7, url_path: '/7-later')
+      get '/sitemap.xml'
+
+      expect(last_response.body).not_to include('7-later')
     end
   end
 

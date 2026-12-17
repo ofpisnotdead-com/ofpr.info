@@ -14,7 +14,7 @@
   --paper-dim: #f6f6f3;
   --ink-900: #1b2016;
   --ink-600: #545d4a;
-  --ink-300: #9aa08f;
+  --ink-300: #6b7162;
   --rule-200: #e5e5e5;
   --black-900: #1e1e1e;
   --black-800: #262626;
@@ -54,7 +54,7 @@
     --surface-dim: #262c23;
     --text: #e6e8e1;
     --text-muted: #a8b09c;
-    --text-faint: #767e6c;
+    --text-faint: #8f9784;
     --link: #ff5a5a;
     --link-hover: #ff8585;
     --need: #4d8cc4;
@@ -73,7 +73,7 @@
   --surface-dim: #262c23;
   --text: #e6e8e1;
   --text-muted: #a8b09c;
-  --text-faint: #767e6c;
+  --text-faint: #8f9784;
   --link: #ff5a5a;
   --link-hover: #ff8585;
   --need: #4d8cc4;
@@ -123,6 +123,15 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.25; mar
   text-align: center;
 }
 .draft-note a, .draft-note a:hover { color: #fff; text-decoration: underline; }
+/* Read by screen readers and crawlers, not drawn. */
+.visually-hidden {
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
 
 /* 3 ---- masthead ----------------------------------------------------------- */
 
@@ -864,6 +873,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.25; mar
 .footer__links a {
   font: 600 11px/1 var(--sans);
   letter-spacing: .06em;
+  padding-block: 7px;
   text-transform: uppercase;
 }
 .footer__hosted {
@@ -888,6 +898,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.25; mar
   width: 90px;
 }
 .footer a { color: rgba(255, 255, 255, .8); }
+.footer > p:first-child a { text-decoration: underline; text-underline-offset: 2px; }
 .footer a:hover { color: #fff; }
 
 /* the rescued sites: each site's own 88x31 button beside what it was and how much of it survives */

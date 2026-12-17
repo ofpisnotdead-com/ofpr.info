@@ -23,6 +23,7 @@ module Ofpr
     DESCRIPTION = 'The news, the addons and the missions of the Operation Flashpoint ' \
                   'community, 2001 to 2019.'.freeze
     SHARE_CARD = '/images/share.jpg'.freeze
+    XML = {'content-type' => 'application/xml; charset=utf-8'}.freeze
     ARCHIVE = 'The Operation Flashpoint archive'.freeze
     # What is shared has to be a picture, and a big one: a gallery entry can link to a
     # page rather than to a picture, and the thumbnail beside it is typically 160x120,
@@ -119,9 +120,9 @@ module Ofpr
 
       def absolute(url) = url.start_with?('http') ? url : "#{request.base_url}#{url}"
 
-      def ld_json = StructuredData.new(@article || @page).to_json
+      def ld_json = (@website || StructuredData.new(@article || @page)).to_json
 
-      def structured_data? = !(@article || @page).nil?
+      def structured_data? = !(@website || @article || @page).nil?
 
       # The page being reported on, so a report says which one it is about.
       def issue_url
@@ -151,6 +152,9 @@ module Ofpr
 
     get(%r{/updates(?:\.html)?}) { static_page(:updates, 'Updates') }
     STATIC_PAGES.each { |view, title| get(%r{/#{view.to_s.tr('_', '-')}(?:\.html)?}) { static_page(view, title) } }
+
+    get('/robots.txt') { [200, {'content-type' => 'text/plain; charset=utf-8'}, Sitemap.robots(request.base_url)] }
+    get('/sitemap.xml') { [200, XML, Sitemap.cached(request.base_url) { erb(:sitemap, layout: false) }] }
 
     get('/dead-links.tsv') do
       send_file DeadLinks.file, type: 'text/tab-separated-values;charset=utf-8',
@@ -207,6 +211,7 @@ module Ofpr
       @page_title = 'News'
       @canonical = '/'
       @nav_path = '/'
+      @website = StructuredData::WebSite.new(request.base_url, DESCRIPTION)
       @articles = Article.river(start: @start, per_page: per_page)
       @total = Article.count
       @pager_base = '/'

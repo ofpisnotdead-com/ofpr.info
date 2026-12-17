@@ -10,6 +10,30 @@ module Ofpr
                'coldwarassault, bohemia, interactive, bohemiainteractive, ofpinfo, ofprinfo, ' \
                'ofp.info, ofpr.info, ofp.gamepark.cz'.freeze
 
+    # The schema.org WebSite block of the front page, with the search it answers.
+    class WebSite
+      def initialize(base_url, description)
+        @base_url = base_url
+        @description = description
+      end
+
+      def to_json(*)
+        JSON.pretty_generate(
+          '@context' => 'https://schema.org',
+          '@type' => 'WebSite',
+          'name' => SITE,
+          'url' => "#{@base_url}/",
+          'description' => @description,
+          'inLanguage' => 'en',
+          'potentialAction' => {
+            '@type' => 'SearchAction',
+            'target' => "#{@base_url}/search.html?searchword={search_term_string}",
+            'query-input' => 'required name=search_term_string'
+          }
+        )
+      end
+    end
+
     def initialize(article)
       @article = article
     end
