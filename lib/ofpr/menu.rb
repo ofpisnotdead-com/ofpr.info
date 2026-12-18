@@ -30,9 +30,6 @@ module Ofpr
       {label: 'Utilities', path: '/utilities'}
     ].freeze
 
-    # The two groups the sidebar lists, with the counts filled in by the caller.
-    def self.group(label) = ITEMS.find { |item| item[:label] == label }[:children]
-
     # Addons and Missions hold no articles of their own; they are the two headings the
     # sections hang under, and each has a page listing them.
     def self.children_of(path)
