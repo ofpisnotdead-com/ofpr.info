@@ -1,0 +1,37 @@
+<%
+  files = 'https://files.ofpisnotdead.com/files/ofpd/wp'
+  shots = '/ofpgm/wallpaper/screenshots'
+  wallpapers = [
+    ['CatKuba', 'OFPDesktop5s.jpg', asset("#{shots}/OFPDesktop5.jpg"), '365 kB', '1024x768'],
+    ['Andre Varlamis', 'OFPDesktop4s.jpg', asset("#{shots}/OFPDesktop4.jpg"), '109 kB', '1280x1024'],
+    ['WarRaider', 'The%20best%20wallpaper%20ever.JPG', "#{files}/kloug.zip", '134 kB', '2048x1536'],
+    ['SOT-wolf', 'ambush.jpg', "#{files}/ambush.zip", '160 kB', '1024x768'],
+    ['LittleBear', 'UH60_GB_wall_papers.jpg', "#{files}/UH60_GB.zip", '135 kB', '1024x768'],
+    ['Anton', 'rotas.jpg', "#{files}/rota.zip", '171 kB', '1024x768'],
+    ['G8 Mod', 'G8%20Wallpaper.jpg', asset('/ofpgm/wallpaper/002.zip'), '79.2 kB', '1024x768'],
+    ['Vepr', 'snipers.jpg', nil, '75.5 kB', '1024x768'],
+    [nil, 'flashpoint_wall.jpg', "#{files}/flashpoint_wall.zip", '37.9 kB', nil],
+    [nil, 'OFP1.jpg', "#{files}/OFP1.zip", '44.5 kB', nil],
+    [nil, 'wallpaper_fab.jpg', "#{files}/wallpaper_fab.zip", '216 kB', nil],
+    [nil, 'OFPART1c.jpg', "#{files}/OFPART1c.zip", '501 kB', nil]
+  ]
+%>
+<div class="panel extras">
+  <h1 class="article__title listing__title">Wallpapers</h1>
+  <p class="updates__lede">Desktop wallpapers the community sent to the old site, at the
+    sizes screens had then. The last four were kept beside the others, but no surviving page
+    says who made them.</p>
+
+  <ul class="extras__list extras__list--wide">
+    <% wallpapers.each do |author, shot, url, size, screen| %><li class="extras__item">
+      <img class="extras__shot" src="<%= asset("#{shots}/#{shot}") %>" alt="" loading="lazy">
+      <div>
+        <p class="extras__by"><%= [author ? "By #{author}" : 'Author unknown', screen].compact.join(', ') %></p>
+        <% if url %><a class="download" href="<%= url %>"><span class="download__name">Download</span><span class="download__about"><%= size %></span></a>
+        <% else %><p class="extras__lost">The download was not kept; only this preview survives.</p>
+        <% end %>
+      </div>
+    </li>
+    <% end %>
+  </ul>
+</div>

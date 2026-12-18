@@ -594,6 +594,45 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.25; mar
 .updates ul { margin: 0; padding-left: calc(var(--space) * 5); }
 .updates li + li { margin-top: calc(var(--space) * 2); }
 
+/* 8e ---- tutorials, wallpapers and the screens of the week ---------------- */
+
+.extras__list {
+  display: grid;
+  gap: calc(var(--space) * 5);
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  list-style: none;
+  margin: calc(var(--space) * 6) 0 0;
+  padding: 0;
+}
+.extras__list--wide { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.extras__item { align-items: flex-start; display: flex; gap: calc(var(--space) * 4); }
+.extras__list--wide .extras__item { flex-direction: column; }
+.extras__shot {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  display: block;
+  flex: 0 0 auto;
+  height: auto;
+  max-width: 160px;
+}
+.extras__list--wide .extras__shot { max-width: 100%; }
+.extras__title { font-size: 16px; margin: 0 0 var(--space); }
+.extras__by { color: var(--text-muted); font-size: 13px; margin: 0 0 calc(var(--space) * 3); }
+.extras__lost { color: var(--text-faint); font-size: 13px; margin: 0; }
+.extras__figure { display: block; height: auto; margin: 0 0 calc(var(--space) * 4); max-width: 100%; }
+.extras pre {
+  background: var(--surface-dim);
+  border-radius: var(--radius);
+  font: 13px/1.5 ui-monospace, Menlo, Consolas, monospace;
+  margin: 0 0 calc(var(--space) * 4);
+  overflow-x: auto;
+  padding: calc(var(--space) * 3) calc(var(--space) * 4);
+}
+.extras__weapons { display: grid; gap: calc(var(--space) * 5); grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.extras__weapons table { border-collapse: collapse; font-size: 13px; width: 100%; }
+.extras__weapons th { border-bottom: 1px solid var(--border); color: var(--text-muted); text-align: left; }
+.extras__weapons th, .extras__weapons td { padding: calc(var(--space) * 1.5) calc(var(--space) * 2) calc(var(--space) * 1.5) 0; }
+
 /* 9 ---- the ported body ---------------------------------------------------- */
 
 .body { margin-top: calc(var(--space) * 6); }

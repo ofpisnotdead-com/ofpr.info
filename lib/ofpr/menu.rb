@@ -27,7 +27,9 @@ module Ofpr
       ]},
       {label: 'Utilities', path: '/resources', children: [
         {label: 'Tools', path: '/utilities'},
-        {label: 'Patches', path: '/patches'}
+        {label: 'Patches', path: '/patches'},
+        {label: 'Tutorials', path: '/tutorials'},
+        {label: 'Wallpapers', path: '/wallpapers'}
       ]},
       {label: 'Archive', path: '/archive', children: [
         {label: 'Updates', path: '/updates'},
