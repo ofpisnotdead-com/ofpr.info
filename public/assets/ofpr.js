@@ -34,7 +34,8 @@
 (() => {
   const IMAGE = /\.(jpe?g|png|gif|bmp|webp)$/i;
   const HEADING = /^H[1-6]$/;
-  const all = [...document.querySelectorAll('.body a')]
+  const BODIES = '.body, [data-viewer]';
+  const all = [...document.querySelectorAll('.body a, [data-viewer] a')]
     .filter((link) => link.querySelector('img') && IMAGE.test(link.pathname));
   if (all.length === 0) return;
 
@@ -43,7 +44,7 @@
   // article, which has no headings, keeps all of its own pictures together and none of
   // the next article's where a listing prints several bodies at once.
   const groups = [];
-  document.querySelectorAll('.body').forEach((body) => {
+  document.querySelectorAll(BODIES).forEach((body) => {
     let run = null;
     [...body.children].forEach((node) => {
       if (HEADING.test(node.tagName)) return (run = null);

@@ -722,7 +722,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.25; mar
 /* A picture standing on its own, not a thumbnail of a bigger one. */
 .gallery--picture a { max-width: 100%; }
 .gallery--picture img { border: 0; border-radius: 0; max-width: 100%; }
-.has-viewer .gallery a, .has-viewer .card__shot { cursor: zoom-in; }
+.has-viewer .gallery a, .has-viewer .card__shot, .has-viewer .weekly a { cursor: zoom-in; }
 
 .video {
   aspect-ratio: 16 / 9;
