@@ -6,7 +6,7 @@
     newest first; number 127 was never posted. Where the old post named who took the shot,
     the name is here.</p>
 
-  <ul class="weekly">
+  <ul class="weekly" data-viewer>
     <% screens.each do |screen| %><li class="weekly__screen">
       <a href="<%= asset(screen.picture) %>"><img src="<%= asset(screen.thumbnail) %>" width="160" height="120" alt="Screen of the Week <%= screen.number %>" loading="lazy"></a>
       <p class="weekly__number">No. <%= screen.number %></p>
