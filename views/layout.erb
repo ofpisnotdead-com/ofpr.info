@@ -39,14 +39,13 @@
 
 <%== erb :_menu %>
 
-<main class="page<%= ' page--wide' if wide? %><%= ' page--full' if full_width? %>">
+<main class="page<%= ' page--full' if full_width? %>">
   <%== yield %>
-  <% unless wide? %><%== erb :_aside %><% end %>
 </main>
 
 <footer class="footer">
-  <p>OFPR.info archive. The news, the addons and the missions of the Operation Flashpoint
-    community, 2001 to 2019. Files hosted by <a href="https://ofpisnotdead.com/">ofpisnotdead.com</a>.</p>
+  <p>OFPR.info archive. <%= number(Ofpr::Article.total) %> articles: the news, the addons and
+    the missions of the Operation Flashpoint community, 2001 to 2019. Files hosted by <a href="https://ofpisnotdead.com/">ofpisnotdead.com</a>.</p>
   <p class="footer__hosted">Rescued sites:
     <% Ofpr::RescuedSites.footer.each do |site| %><a href="<%= site.url %>"><img src="<%= asset(site.banner['src']) %>" width="<%= site.banner['width'] %>" height="<%= site.banner['height'] %>" alt="<%= site.name %>"></a>
     <% end %><a class="footer__badge" href="<%= page_url('/rescued-sites') %>">All <%= Ofpr::RescuedSites.all.size %> sites</a>

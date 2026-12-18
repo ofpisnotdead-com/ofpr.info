@@ -60,14 +60,14 @@ RSpec.describe 'the site', type: :request do
       expect(last_response.body).to include('/?expand=1&amp;limit=1000&amp;start=1000">Next')
     end
 
-    it 'drops the aside and keeps it dropped from one page to the next when asked to be wide' do
+    it 'gives the content the whole column, and takes an old wide=1 as the plain page' do
       11.times { |i| insert_article(id: i + 1, url_path: "/#{i + 1}-a") }
 
-      get '/', expand: '1', wide: '1'
+      get '/', wide: '1'
 
-      expect(last_response.body).to include('<main class="page page--wide">')
+      expect(last_response.body).to include('<main class="page">')
       expect(last_response.body).not_to include('<aside')
-      expect(last_response.body).to include('/?expand=1&amp;wide=1&amp;start=10">Next')
+      expect(last_response.body).to include('/?start=10">Next')
     end
 
     it 'lets a page take the whole window with wide=2 and keeps it from one page to the next' do
@@ -75,7 +75,7 @@ RSpec.describe 'the site', type: :request do
 
       get '/', wide: '2'
 
-      expect(last_response.body).to include('<main class="page page--wide page--full">')
+      expect(last_response.body).to include('<main class="page page--full">')
       expect(last_response.body).to include('/?wide=2&amp;start=10">Next')
     end
 
