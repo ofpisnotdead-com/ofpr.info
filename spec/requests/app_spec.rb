@@ -359,6 +359,14 @@ RSpec.describe 'the site', type: :request do
         'The download was not kept')
     end
 
+    it 'shows every Screen of the Week under Archive, with who took it where the old post said' do
+      get '/screen-of-the-week.html'
+
+      expect(last_response).to be_ok
+      expect(last_response.body.scan('class="weekly__screen"').size).to eq(151)
+      expect(last_response.body).to include('No. 152', 'by Linker Split, 22 April 2007', 'by an unknown player')
+    end
+
     it 'answers 404 for a path that is neither a group nor a section' do
       get '/nothing-like-that.html'
 

@@ -10,7 +10,7 @@ require_relative 'agent_markdown'
 module Ofpr
   # Pages written as templates rather than kept in the database, by view and title.
   STATIC_PAGES = {history: 'History', rescued_sites: 'Rescued sites', tutorials: 'Tutorials',
-                  wallpapers: 'Wallpapers'}.freeze
+                  wallpapers: 'Wallpapers', screen_of_the_week: 'Screen of the Week'}.freeze
 
   class App < Sinatra::Base
     ARTICLE_TAIL = %r{\d+-[^/]*\z}

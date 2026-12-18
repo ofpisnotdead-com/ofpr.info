@@ -35,6 +35,7 @@ module Ofpr
         {label: 'Updates', path: '/updates'},
         {label: 'History', path: '/history'},
         {label: 'Rescued sites', path: '/rescued-sites'},
+        {label: 'Screen of the Week', path: '/screen-of-the-week'},
         {label: 'Convert', path: '/convert'},
         {label: 'Forum', url: '/_hosted/ofpforum/forum/'}
       ]}

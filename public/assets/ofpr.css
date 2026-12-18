@@ -633,6 +633,27 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.25; mar
 .extras__weapons th { border-bottom: 1px solid var(--border); color: var(--text-muted); text-align: left; }
 .extras__weapons th, .extras__weapons td { padding: calc(var(--space) * 1.5) calc(var(--space) * 2) calc(var(--space) * 1.5) 0; }
 
+.weekly {
+  display: grid;
+  gap: calc(var(--space) * 5) calc(var(--space) * 4);
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  list-style: none;
+  margin: calc(var(--space) * 6) 0 0;
+  padding: 0;
+}
+.weekly img {
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  display: block;
+  height: auto;
+  object-fit: cover;
+  width: 100%;
+}
+.weekly a:hover img { border-color: var(--link); }
+.weekly__number { font: 600 12px/1 var(--sans); letter-spacing: .05em; margin: calc(var(--space) * 2) 0 var(--space); }
+.weekly__about { color: var(--text-muted); font-size: 12px; margin: 0; }
+
 /* 9 ---- the ported body ---------------------------------------------------- */
 
 .body { margin-top: calc(var(--space) * 6); }
