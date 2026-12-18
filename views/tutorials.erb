@@ -1,0 +1,77 @@
+<%
+  files = 'https://files.ofpisnotdead.com/files/ofpd'
+  shots = '/ofpgm/editor/screenshots'
+  tutorials = [
+    ['Teleport & Rotation', 'juvi', 'teleport.jpg', "#{files}/tutorials/Teleport.zip", '261 kB'],
+    ['How to sit on tank', 'Dante', 'sit.jpg', "#{files}/editor0/Sitting%20on%20tanks.zip", '51 kB'],
+    ['How to fire from cannon', 'Goetterfunke', 'artillery.JPG',
+     "#{files}/editor0/goetterfunke's%20artillerie%5B1%5D.abel.zip", '5.93 kB'],
+    ['How to change a weapon', 'OFP.CZ', 'jinazbran.JPG', '#change-weapon', nil],
+    ['How to light a fire', 'OFP.CZ', 'ohnicek.JPG', '#light-fire', nil],
+    ['HMMWV with MG machine-gun', 'Devil & Nemesis', 'hummermg.JPG', "#{files}/editor0/hummermg.zip", '2.46 kB'],
+    ['Mine Field', 'Bloodmixer', 'minescript.JPG', "#{files}/editor0/APmine.zip", '79.7 kB'],
+    ['Transport vehicles by a helicopter', 'TheCounter54231', 'transpottest.JPG',
+     "#{files}/editor0/TransportTest.Intro.zip", '1.74 kB'],
+    ['Landing Paratroopers', 'M@ster', 'paratest.JPG', "#{files}/editor0/Ukazka-Parasutista.Intro.zip", '11.5 kB'],
+    ['Machine-gun MG & Antitank ammo', nil, 'mgammo.JPG', "#{files}/editor0/mg20.intro.zip", '1 kB'],
+    ['A Bridge', 'Goetterfunke', 'mosttut.JPG', "#{files}/editor0/brucke.Abel.zip", '2.90 kB']
+  ]
+  weapons = [
+    ['Weapons of NATO', [['HK MP5', 'HK'], %w[M4 M4], %w[M16 M16], ['M16 Grenade Launcher', 'Grenade Launcher'],
+                         %w[M60 M60], %w[M21 M21], %w[LawLauncher LawLauncher],
+                         %w[CarlGustavLauncher CarlGustavLauncher], %w[AALauncher AALauncher]]],
+    ['Weapons of Russia', [%w[AK74SU AK74], %w[AK74 AK74], ['AK74GrenadeLauncher', 'Grenade Launcher'],
+                           ['M16 Grenade Launcher', 'Grenade Launcher'], %w[AK47CZ AK47], %w[AK47 AK47],
+                           %w[AK47GrenadeLauncher GrenadeLauncher], %w[PK PK], %w[SVDDragunov SVDDragunov],
+                           %w[RPGLauncher RPGLauncher], %w[AT4Launcher AT4Launcher], %w[9K32Launcher 9K32Launcher]]],
+    ['Equipment', [%w[Binocular N/A], %w[NVGoggles N/A], %w[Flare Flare], %w[FlareRed FlareRed],
+                   %w[FlareGreen FlareGreen], %w[FlareYellow FlareYellow], %w[SmokeShell SmokeShell],
+                   %w[SmokeShellRed SmokeShellRed], %w[SmokeShellGreen SmokeShellGreen],
+                   %w[HandGrenade HandGrenade], %w[Pipebomb Pipebomb], %w[Timebomb Timebomb], %w[Mine Mine]]],
+    ['Addons', [['Kozlice', 'KozliceBall, KozliceShell'], %w[G36a G36amag], %w[Steyr SteyrMag], %w[XMS M4],
+                %w[Bizon BizonMag]]]
+  ]
+%>
+<div class="panel extras">
+  <h1 class="article__title listing__title">Tutorials</h1>
+  <p class="updates__lede">Editor tutorials from the old site's Flashpoint menu. Most are a
+    small mission that shows one trick, to open in the editor and take apart; two are a
+    line or two of script, written out below.</p>
+
+  <ul class="extras__list">
+    <% tutorials.each do |title, author, shot, url, size| %><li class="extras__item">
+      <img class="extras__shot" src="<%= asset("#{shots}/#{shot}") %>" width="160" height="120" alt="" loading="lazy">
+      <div>
+        <h2 class="extras__title"><%= title %></h2>
+        <p class="extras__by"><%= author ? "By #{author}" : 'Author unknown' %></p>
+        <% if url.start_with?('#') %><a class="extras__more" href="<%= url %>">Read it below</a>
+        <% else %><a class="download" href="<%= url %>"><span class="download__name">Download</span><span class="download__about"><%= size %></span></a>
+        <% end %>
+      </div>
+    </li>
+    <% end %>
+  </ul>
+
+  <h2 class="stock__title" id="change-weapon">How to change a weapon</h2>
+  <p>For a soldier to start with another weapon, write this in his initialization. Here a
+    soldier who has an M16 is given the HK instead:</p>
+  <pre><code>this removeweapon "M16" ; this addweapon "HK"</code></pre>
+  <img class="extras__figure" src="<%= asset("#{shots}/zmenitzbran.JPG") %>" width="490" height="279" alt="The initialization box of a soldier with the two commands in it" loading="lazy">
+  <p>The magazines change the same way:</p>
+  <pre><code>this removemagazine "M16" ; this addmagazine "HK"</code></pre>
+  <img class="extras__figure" src="<%= asset("#{shots}/zmenitammo.JPG") %>" width="490" height="279" alt="The same box with the magazine commands" loading="lazy">
+  <p>The weapons the editor offers, each with the ammo it takes:</p>
+  <div class="extras__weapons">
+    <% weapons.each do |side, rows| %><table>
+      <thead><tr><th><%= side %></th><th>Ammo</th></tr></thead>
+      <tbody>
+        <% rows.each do |weapon, magazine| %><tr><td><%= weapon %></td><td><%= magazine %></td></tr>
+        <% end %></tbody>
+    </table>
+    <% end %></div>
+
+  <h2 class="stock__title" id="light-fire">How to light a fire</h2>
+  <p>A fire placed in the editor does not burn until it is lit. Write this in its
+    initialization:</p>
+  <pre><code>this inflame true</code></pre>
+</div>
