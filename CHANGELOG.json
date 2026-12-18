@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-23",
+    "slug": "a-cleaner-menu-and-three-pages-from-the-old-site",
+    "title": "A cleaner menu, and three pages from the old site",
+    "items": [
+      "The sidebar is gone. Everything it listed is in the top menu, so the stories use the full width of the page, and the article count moved to the footer.",
+      "The menu has two new headings. <strong>Utilities</strong> holds the tools (the old Utilities section, at its old address), the patches and the two pages below; <strong>Archive</strong> holds the pages about the site itself: Updates, History, Rescued sites, Screen of the Week, Convert and the forum.",
+      "<a href=\"/screen-of-the-week.html\">Screen of the Week</a> is back: all 151 reader screenshots the site picked from 2002 to 2007. The post's credit is shown where it had one, and the picture viewer pages through them all.",
+      "<a href=\"/tutorials.html\">Tutorials</a> brings back the old editor tutorials with their downloads. The two that were only a line of script are written out on the page.",
+      "<a href=\"/wallpapers.html\">Wallpapers</a> brings back the community's desktop wallpapers. One download was lost; its preview is still shown.",
+      "The footer is a plain row of links instead of the strip of site buttons.",
+      "Thanks to RozekPoland for the suggestions."
+    ]
+  },
+  {
     "date": "2026-12-11",
     "slug": "a-page-of-the-rescued-sites",
     "title": "A page of the rescued sites",
