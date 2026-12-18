@@ -3,7 +3,6 @@ module Ofpr
   module Sitemap
     Entry = Struct.new(:path, :modified_at)
 
-    TEMPLATES = %w[/updates /history /rescued-sites].freeze
     TTL = 86_400
 
     @kept = nil
@@ -25,18 +24,16 @@ module Ofpr
 
       def robots(base_url) = "User-agent: *\nDisallow: /search\n\nSitemap: #{base_url}/sitemap.xml\n"
 
-      def entries = listings + templates + rescued_sites + rows(Page.dataset) + rows(Article.dataset)
+      def entries = listings + rescued_sites + rows(Page.dataset) + rows(Article.dataset)
 
       private
 
       def listings
         Menu::ITEMS.flat_map { |item| [item, *item[:children]] }
-          .map { |item| item[:path] }
+          .filter_map { |item| item[:path] }
           .reject { |path| path == '/search' }
           .map { |path| Entry.new(path, nil) }
       end
-
-      def templates = TEMPLATES.map { |path| Entry.new(path, nil) }
 
       def rescued_sites
         RescuedSites.all.map(&:url).select { |url| url.start_with?('/') }.uniq.map { |url| Entry.new(url, nil) }

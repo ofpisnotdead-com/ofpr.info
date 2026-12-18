@@ -271,10 +271,11 @@ RSpec.describe 'the site', type: :request do
         .to include('href="/_hosted/swissmod/"', 'Layout redrawn', 'href="/_hosted/ofpforum/forum/"')
     end
 
-    it 'shows a few of them in the footer and links the rest' do
+    it 'is linked from the footer by name rather than by a row of buttons' do
       get '/rescued-sites'
 
-      expect(last_response.body).to include('alt="BWMod"', "All #{Ofpr::RescuedSites.all.size} sites")
+      expect(last_response.body).to include('<a href="/rescued-sites.html">Rescued sites</a>')
+      expect(last_response.body).not_to include('footer__hosted')
     end
   end
 
@@ -310,8 +311,8 @@ RSpec.describe 'the site', type: :request do
     end
   end
 
-  # Addons and Missions hold no articles of their own, so without these the two
-  # headings in the menu would be the only items that go nowhere.
+  # The headings in the menu hold no articles of their own, so without these they would
+  # be the only items that go nowhere.
   describe 'a menu group' do
     it 'lists the sections that hang under it, with their counts' do
       insert_article(id: 5, url_path: '/addons/vehicles/5-a-van', title: 'A van',
@@ -323,6 +324,25 @@ RSpec.describe 'the site', type: :request do
       expect(last_response.body).to include('<title>OFP.info 3.0 - Addons</title>')
       expect(last_response.body).to include('href="/addons/vehicles.html"')
       expect(last_response.body).to include('Weapons')
+    end
+
+    it 'lists the pages about the old site under Archive, without a count beside them' do
+      get '/archive.html'
+
+      expect(last_response).to be_ok
+      expect(last_response.body).to include('href="/history.html"', 'href="/convert.html"',
+        'href="/_hosted/ofpforum/forum/"')
+      expect(last_response.body[%r{<ul class="groups">.*?</ul>}m]).not_to include('group__count')
+    end
+
+    it 'calls the utilities Tools, under Utilities beside the patches, at the address they had' do
+      insert_article(id: 6, url_path: '/utilities/6-a-tool', title: 'A tool', section: 'utilities')
+
+      get '/utilities.html'
+
+      expect(last_response.body).to include('<title>OFP.info 3.0 - Tools</title>')
+      expect(last_response.body)
+        .to include('<a class="menu__parent" href="/resources.html" aria-current="page">Utilities</a>')
     end
 
     it 'answers 404 for a path that is neither a group nor a section' do

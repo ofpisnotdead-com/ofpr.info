@@ -1,11 +1,10 @@
 module Ofpr
-  # The site's own menu, in the order and the wording the captured one has, which is
-  # also what the captured page titles call each section.
+  # The site's menu. The sections keep the names the captured page titles give them,
+  # except the utilities, which sit under Utilities as Tools beside the patches.
   module Menu
     ITEMS = [
       {label: 'News', path: '/'},
       {label: 'Search', path: '/search'},
-      {label: 'Convert', path: '/convert'},
       {label: 'Addons', path: '/addons', children: [
         {label: 'Weapons', path: '/addons/weapons'},
         {label: 'Vehicles', path: '/addons/vehicles'},
@@ -26,12 +25,21 @@ module Ofpr
         {label: 'VideoMissions', path: '/missions/videomissions'},
         {label: 'EditorExtra', path: '/missions/editorextra'}
       ]},
-      {label: 'Patches', path: '/patches'},
-      {label: 'Utilities', path: '/utilities'}
+      {label: 'Utilities', path: '/resources', children: [
+        {label: 'Tools', path: '/utilities'},
+        {label: 'Patches', path: '/patches'}
+      ]},
+      {label: 'Archive', path: '/archive', children: [
+        {label: 'Updates', path: '/updates'},
+        {label: 'History', path: '/history'},
+        {label: 'Rescued sites', path: '/rescued-sites'},
+        {label: 'Convert', path: '/convert'},
+        {label: 'Forum', url: '/_hosted/ofpforum/forum/'}
+      ]}
     ].freeze
 
-    # Addons and Missions hold no articles of their own; they are the two headings the
-    # sections hang under, and each has a page listing them.
+    # A heading holds no articles of its own; the pages hang under it, and it has a page
+    # listing them.
     def self.children_of(path)
       ITEMS.find { |item| item[:path] == path && item[:children] }&.fetch(:children)
     end

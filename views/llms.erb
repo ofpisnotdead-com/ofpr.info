@@ -14,7 +14,7 @@ Every page answers in Markdown when asked with `Accept: text/markdown`, and in H
 
 ## Sections
 
-<% Ofpr::Menu::ITEMS.flat_map { |item| [item, *item[:children]] }.reject { |item| %w[/ /search /convert].include?(item[:path]) }.each do |item| %>- [<%== item[:label] %>](<%== base %><%== page_url(item[:path]) %>)
+<% Ofpr::Menu::ITEMS.reject { |item| %w[/ /search /archive].include?(item[:path]) }.flat_map { |item| [item, *item[:children]] }.each do |item| %>- [<%== item[:label] %>](<%== base %><%== page_url(item[:path]) %>)
 <% end %>
 
 ## Optional

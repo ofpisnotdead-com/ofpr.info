@@ -12,19 +12,19 @@
       "sites": [
         {
           "slug": "bwmod", "name": "BWMod", "years": "2003-2007", "address": "ofp.gamepark.cz/_hosted/bwmod",
-          "banner": {"src": "/ofpgm/rest/sitebanners/bwmod.jpg", "width": 90, "height": 30}, "footer": true,
+          "banner": {"src": "/ofpgm/rest/sitebanners/bwmod.jpg", "width": 90, "height": 30},
           "state": "most",
           "summary": "The Bundeswehr mod in its 2006 design: news, projects, team, FAQ, downloads and its forum, read only."
         },
         {
           "slug": "lib4145", "name": "Liberation 1941-1945", "years": "2004-2008", "address": "ofp.gamepark.cz/_hosted/lib4145",
-          "banner": {"src": "/ofpgm/rest/modbanners/libbanner.gif", "width": 88, "height": 33}, "footer": true,
+          "banner": {"src": "/ofpgm/rest/modbanners/libbanner.gif", "width": 88, "height": 33},
           "state": "most",
           "summary": "The Russian WW2 mod: news, archive, team, art and 18 downloads, the installer and its update among them."
         },
         {
           "slug": "swissmod", "name": "Swiss Mod", "years": "2004-2005", "address": "ofp.info/swissmod",
-          "banner": {"src": "/ofpgm/rest/modbanners/swissmod.gif", "width": 88, "height": 31}, "footer": true,
+          "banner": {"src": "/ofpgm/rest/modbanners/swissmod.gif", "width": 88, "height": 31},
           "state": "most",
           "summary": "The Swiss forces mod, with its phpBB forum read only: 170 topics with their posts."
         },
@@ -70,7 +70,7 @@
       "sites": [
         {
           "slug": "mapfact", "name": "Mapfact.net", "years": "2002-2008", "address": "mapfact.net",
-          "banner": {"src": "/ofpgm/rest/sitebanners/mapfact.jpg", "width": 90, "height": 30}, "footer": true,
+          "banner": {"src": "/ofpgm/rest/sitebanners/mapfact.jpg", "width": 90, "height": 30},
           "state": "most",
           "summary": "The German mission and addon site that hosted RHS: news, missions, addons, tools and over 200 downloads, and its first 2002 design."
         },
@@ -109,7 +109,7 @@
       "sites": [
         {
           "slug": "theofpfaq", "name": "The Avon Lady's OFP FAQ", "years": "2001-2004", "address": "ofp.gamepark.cz/_hosted/theofpfaq",
-          "banner": {"src": "/ofpgm/rest/sitebanners/avonlogo.gif", "width": 90, "height": 30}, "footer": true,
+          "banner": {"src": "/ofpgm/rest/sitebanners/avonlogo.gif", "width": 90, "height": 30},
           "state": "complete",
           "summary": "The long-running answers to everything about playing Operation Flashpoint."
         },
@@ -131,7 +131,7 @@
       "sites": [
         {
           "slug": "tiscali", "name": "The Czech Flashpoint section", "years": "2001-2008", "address": "games.tiscali.cz/flashpoint",
-          "banner": {"src": "/ofpgm/rest/sitebanners/tiscali.gif", "width": 88, "height": 33}, "footer": true,
+          "banner": {"src": "/ofpgm/rest/sitebanners/tiscali.gif", "width": 88, "height": 33},
           "state": "complete",
           "summary": "The Czech site, in Czech: news, articles, tutorials, the scripting manual, 396 mission pages and the home of the CSLA addon."
         },
