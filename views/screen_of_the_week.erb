@@ -1,0 +1,17 @@
+<% screens = Ofpr::ScreensOfTheWeek.all.reverse %>
+<div class="panel extras">
+  <h1 class="article__title listing__title">Screen of the Week</h1>
+  <p class="updates__lede">Every week or so from 2002 to 2007 the site picked one reader's
+    screenshot and showed it in its sidebar. These are all <%= screens.size %> of them, the
+    newest first; number 127 was never posted. Where the old post named who took the shot,
+    the name is here.</p>
+
+  <ul class="weekly">
+    <% screens.each do |screen| %><li class="weekly__screen">
+      <a href="<%= asset(screen.picture) %>"><img src="<%= asset(screen.thumbnail) %>" width="160" height="120" alt="Screen of the Week <%= screen.number %>" loading="lazy"></a>
+      <p class="weekly__number">No. <%= screen.number %></p>
+      <p class="weekly__about"><%= screen.by ? "by #{screen.by}" : 'by an unknown player' %><% if screen.posted_on %>, <%= date(screen.posted_on) %><% end %></p>
+    </li>
+    <% end %>
+  </ul>
+</div>
