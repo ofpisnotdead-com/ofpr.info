@@ -10,7 +10,7 @@
       <% Ofpr::Menu::ITEMS.each do |item| %><li>
         <a<%== ' class="menu__parent"' if item[:children] %> href="<%= menu_href(item) %>"<%== ' aria-current="page"' if menu_active?(item) %>><%= item[:label] %></a>
         <% if item[:children] %><ul>
-          <% item[:children].each do |child| %><li><a href="<%= page_url(child[:path]) %>"><%= child[:label] %></a></li>
+          <% item[:children].each do |child| %><li><a href="<%= menu_href(child) %>"><%= child[:label] %></a></li>
           <% end %></ul>
         <% end %></li>
       <% end %>

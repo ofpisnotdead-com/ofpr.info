@@ -1,12 +1,12 @@
 require 'json'
 
 module Ofpr
-  # The community sites served again under /_hosted, read from `db/rescued_sites.json`:
-  # the page that lists them all and the few the footer shows.
+  # The community sites served again under /_hosted, read from `db/rescued_sites.json`
+  # for the page that lists them all.
   module RescuedSites
     FILE = File.expand_path('../../db/rescued_sites.json', __dir__)
 
-    Site = Struct.new(:slug, :name, :years, :address, :banner, :footer, :state, :summary, :path, keyword_init: true) do
+    Site = Struct.new(:slug, :name, :years, :address, :banner, :state, :summary, :path, keyword_init: true) do
       def url = path || "/_hosted/#{slug}/"
     end
 
@@ -16,8 +16,6 @@ module Ofpr
       end
 
       def all = groups.flat_map(&:last)
-
-      def footer = all.select(&:footer)
 
       def state(key) = data['states'].fetch(key)
 

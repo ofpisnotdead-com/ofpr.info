@@ -46,13 +46,11 @@
 <footer class="footer">
   <p>OFPR.info archive. <%= number(Ofpr::Article.total) %> articles: the news, the addons and
     the missions of the Operation Flashpoint community, 2001 to 2019. Files hosted by <a href="https://ofpisnotdead.com/">ofpisnotdead.com</a>.</p>
-  <p class="footer__hosted">Rescued sites:
-    <% Ofpr::RescuedSites.footer.each do |site| %><a href="<%= site.url %>"><img src="<%= asset(site.banner['src']) %>" width="<%= site.banner['width'] %>" height="<%= site.banner['height'] %>" alt="<%= site.name %>"></a>
-    <% end %><a class="footer__badge" href="<%= page_url('/rescued-sites') %>">All <%= Ofpr::RescuedSites.all.size %> sites</a>
-    <a href="https://ruprt.ofpr.info/"><img src="<%= asset('/ofpgm/rest/sitebanners/ruprt.gif') %>" width="88" height="31" alt="Ruprtova poradna k OFP"></a></p>
   <p class="footer__links"><a href="<%= page_url('/updates') %>">Updates</a>
     <a href="<%= page_url('/history') %>">History</a>
+    <a href="<%= page_url('/rescued-sites') %>">Rescued sites</a>
     <a href="/_hosted/ofpforum/forum/">Forum</a>
+    <a href="https://ruprt.ofpr.info/">Ruprt's OFP help</a>
     <a class="report__open" href="<%= issue_url %>">Report a problem, or contribute</a></p>
 </footer>
 
