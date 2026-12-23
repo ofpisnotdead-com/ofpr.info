@@ -1,6 +1,16 @@
 [
   {
     "date": "2026-12-23",
+    "slug": "jump-to-any-page",
+    "title": "Jump to any page",
+    "items": [
+      "The page list at the bottom of the news, the sections, author pages and search results now has <strong>First</strong> and <strong>Last</strong> buttons, and a box to type the page number you want.",
+      "Pages no longer jump while their pictures load, and the small print on the download buttons is easier to read.",
+      "Thanks to RozekPoland for the suggestion."
+    ]
+  },
+  {
+    "date": "2026-12-23",
     "slug": "a-cleaner-menu-and-three-pages-from-the-old-site",
     "title": "A cleaner menu, and three pages from the old site",
     "items": [
