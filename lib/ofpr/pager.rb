@@ -1,3 +1,5 @@
+require 'uri'
+
 module Ofpr
   # Which pages a listing links to: a window of the current page plus or minus two,
   # clipped to the range. Up to six pages are listed in full, which is the rule the
@@ -23,6 +25,21 @@ module Ofpr
     def previous_url = @current > 1 ? url_for(@current - 1) : nil
 
     def next_url = @current < @pages ? url_for(@current + 1) : nil
+
+    # On a phone the pager drops the page numbers farthest from the current one.
+    def distance_class(page)
+      {0 => '', 1 => ' class="pager__near"'}.fetch((page - @current).abs, ' class="pager__far"')
+    end
+
+    def first_url = @current > 1 ? url_for(1) : nil
+
+    def last_url = @current < @pages ? url_for(@pages) : nil
+
+    def jump_url(page) = url_for(page.to_i.clamp(1, @pages))
+
+    def form_action = @base.split('?').first
+
+    def form_fields = URI.decode_www_form(@base.split('?', 2)[1].to_s).to_h.except('start')
 
     private
 

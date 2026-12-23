@@ -13,6 +13,7 @@ module Ofpr
       @canonical = "/author/#{slug}"
       @nav_path = '/'
       @pager_base = page_url(@canonical)
+      jump_to_page(pager(@pager_base, @start, @total))
       erb :listing
     end
   end

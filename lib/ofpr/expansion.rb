@@ -11,6 +11,11 @@ module Ofpr
       limit&.positive? ? [limit, Article::MAX_PER_PAGE].min : Article::PER_PAGE
     end
 
+    def pager(base, start, total) = Pager.new(listing_base(base), start, total, per_page: per_page)
+
+    # The pager's page box asks for a page by number; the listing answers at its start.
+    def jump_to_page(pager) = params.key?('page') && redirect(pager.jump_url(params['page']))
+
     def listing_base(base)
       query = []
       query << 'expand=1' if expanded?

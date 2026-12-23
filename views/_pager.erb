@@ -1,9 +1,17 @@
 <% if pager.pages > 1 %><nav class="pager" aria-label="Pages">
-  <% if pager.previous_url %><a class="pager__step" href="<%= pager.previous_url %>">Previous</a>
+  <% if pager.first_url %><a class="pager__step" href="<%= pager.first_url %>">First</a>
+  <% else %><span class="pager__step">First</span>
+  <% end %><% if pager.previous_url %><a class="pager__step" href="<%= pager.previous_url %>">Previous</a>
   <% else %><span class="pager__step">Previous</span>
-  <% end %><% pager.window.each do |number| %><a href="<%= pager.url_for(number) %>"<%== ' aria-current="page"' if number == pager.current %>><%= number %></a>
+  <% end %><% pager.window.each do |number| %><a<%== pager.distance_class(number) %> href="<%= pager.url_for(number) %>"<%== ' aria-current="page"' if number == pager.current %>><%= number %></a>
   <% end %><% if pager.next_url %><a class="pager__step" href="<%= pager.next_url %>">Next</a>
   <% else %><span class="pager__step">Next</span>
-  <% end %><span class="pager__count">Page <%= pager.current %> of <%= pager.pages %></span>
+  <% end %><% if pager.last_url %><a class="pager__step" href="<%= pager.last_url %>">Last</a>
+  <% else %><span class="pager__step">Last</span>
+  <% end %><form class="pager__jump" action="<%= pager.form_action %>" method="get">
+    <% pager.form_fields.each do |name, value| %><input type="hidden" name="<%= name %>" value="<%= value %>">
+    <% end %><label>Page <input type="number" name="page" value="<%= pager.current %>" min="1" max="<%= pager.pages %>" inputmode="numeric"> of <%= number(pager.pages) %></label>
+    <button type="submit">Go</button>
+  </form>
 </nav>
 <% end %>
