@@ -19,6 +19,7 @@ require_relative 'ofpr/screens_of_the_week'
 require_relative 'ofpr/search_query'
 require_relative 'ofpr/sitemap'
 require_relative 'ofpr/small_thumbs'
+require_relative 'ofpr/mid_pictures'
 require_relative 'ofpr/structured_data'
 require_relative 'ofpr/withdrawn'
 

@@ -53,4 +53,10 @@ RSpec.describe Ofpr::Presenter do
     expect(view.picture_alt({'alt' => ''})).to eq('Picture')
     expect(view.picture_alt({'alt' => 'The Mi-17'})).to eq('The Mi-17')
   end
+
+  it 'shows the smaller copy of a full picture where one was made' do
+    expect(Ofpr::MidPictures.url('/ofpgm/screenshots/modpics/fdf1.jpg'))
+      .to eq('/ofpgm/_mid/screenshots/modpics/fdf1.jpg')
+    expect(Ofpr::MidPictures.url('/ofpgm/nowhere.jpg')).to be_nil
+  end
 end

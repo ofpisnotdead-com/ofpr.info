@@ -36,6 +36,7 @@ COPY --chown=ofpr:ofpr db/migrations db/migrations
 COPY --chown=ofpr:ofpr db/dead_links.tsv db/dead_links.tsv
 COPY --chown=ofpr:ofpr db/old_ids.tsv db/old_ids.tsv
 COPY --chown=ofpr:ofpr db/small_thumbs.txt db/small_thumbs.txt
+COPY --chown=ofpr:ofpr db/mid_pictures.txt db/mid_pictures.txt
 COPY --chown=ofpr:ofpr db/replaced_links.tsv db/replaced_links.tsv
 COPY --chown=ofpr:ofpr db/moved_downloads.tsv db/moved_downloads.tsv
 COPY --chown=ofpr:ofpr db/hosted db/hosted
