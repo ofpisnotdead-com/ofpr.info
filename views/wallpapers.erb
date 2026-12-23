@@ -24,7 +24,7 @@
 
   <ul class="extras__list extras__list--wide">
     <% wallpapers.each do |author, shot, url, size, screen| %><li class="extras__item">
-      <img class="extras__shot" src="<%= asset("#{shots}/#{shot}") %>" alt="" loading="lazy">
+      <img class="extras__shot" src="<%= asset("#{shots}/#{shot}") %>" width="250" height="187" alt="" loading="lazy">
       <div>
         <p class="extras__by"><%= [author ? "By #{author}" : 'Author unknown', screen].compact.join(', ') %></p>
         <% if url %><a class="download" href="<%= url %>"><span class="download__name">Download</span><span class="download__about"><%= size %></span></a>

@@ -42,6 +42,7 @@ COPY --chown=ofpr:ofpr db/hosted db/hosted
 COPY --chown=ofpr:ofpr CHANGELOG.json CHANGELOG.json
 COPY --chown=ofpr:ofpr db/rescued_sites.json db/rescued_sites.json
 COPY --chown=ofpr:ofpr db/screens_of_the_week.tsv db/screens_of_the_week.tsv
+COPY --chown=ofpr:ofpr db/picture_sizes.tsv db/picture_sizes.tsv
 
 USER ofpr
 EXPOSE 9292

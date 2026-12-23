@@ -103,6 +103,38 @@ namespace :assets do
     puts "#{small.size} of #{thumbs.uniq.size} thumbnails are too small to make out"
   end
 
+  desc 'Rebuild db/picture_sizes.tsv from the pictures in the mirror (MIRROR=path)'
+  task :picture_sizes do
+    require 'open3'
+    require 'uri'
+    shown = [ofpr::Article.dataset, ofpr::Page.dataset].flat_map do |table|
+      table.select_map(:body_blocks).flat_map do |blocks|
+        blocks.to_a.flat_map { |block| [*block['pictures'], block['picture']].compact }
+          .map { |shot| ofpr::SmallThumbs.grown?(shot) ? shot['full'] : shot['thumb'] }
+      end
+    end
+    files = shown.uniq.select { |path| path.start_with?('/') }
+      .to_h { |path| [File.join(MIRROR, URI::DEFAULT_PARSER.unescape(path.delete_prefix('/'))), path] }
+      .select { |file, _| File.file?(file) }
+    queue = Queue.new
+    files.keys.each_slice(200) { |batch| queue << batch }
+    queue.close
+    sizes = Array.new(8) do
+      Thread.new do
+        found = []
+        while (batch = queue.pop)
+          frames = batch.map { |file| "#{file}[0]" }
+          out, = Open3.capture3('magick', 'identify', '-ping', '-format', "%w\t%h\t%i\n", *frames)
+          found.concat(out.lines.map { |line| line.chomp.split("\t", 3) })
+        end
+        found
+      end
+    end.flat_map(&:value)
+    rows = sizes.filter_map { |width, height, file| path = files[file] and [path, width, height].join("\t") }
+    File.write(ofpr::PictureSizes::FILE, "#{rows.sort.join("\n")}\n")
+    puts "measured #{rows.size} of #{shown.uniq.size} pictures"
+  end
+
   # The layout ships with the app in public/. Only the article images are the CDN's, and
   # in development they come from the mirror through this symlink.
   desc 'Link the mirror article images into public/ofpgm (MIRROR=path)'
