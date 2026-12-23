@@ -192,6 +192,15 @@ RSpec.describe 'the site', type: :request do
   end
 
   describe 'an article' do
+    it 'starts the headings of a body at h2 and gives its pictures their size' do
+      insert_article(body_html: '<h3>Mods</h3><p>Rated <img src="/ofpgm/campaigns/screenshots/001.JPG"> by us</p>')
+
+      get '/1-a-thing.html'
+
+      expect(last_response.body).to include('<h2 id="mods">Mods</h2>')
+      expect(last_response.body).to include('<img src="/ofpgm/campaigns/screenshots/001.JPG" width="240" height="200"')
+    end
+
     it 'serves a root url' do
       insert_article(id: 2679, url_path: '/2679-opflashpoint-it', title: 'opflashpoint.it')
 
