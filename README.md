@@ -38,7 +38,15 @@ HOSTED_BASE=/path/to/hosted/out HOSTED_OFPMM=/path/to/ofpmm/out bin/dev
 ```bash
 bin/run rake check   # rubocop and rspec
 bin/run rspec        # the specs alone
+bin/lighthouse       # Lighthouse on a running bin/dev, ten kinds of page
 ```
+
+`bin/lighthouse [base-url] [path ...]` lists every accessibility, best practices and SEO
+audit a page fails, and the performance ones once that score drops below 95. It passes
+two on purpose: `image-size-responsive`, because the archive's thumbnails are the small
+files the old site had and sharper ones do not exist, and `is-crawlable` on search, which
+`robots.txt` keeps out of the index. Gallery and card pictures take their size from
+`db/picture_sizes.tsv`; `rake assets:picture_sizes` rebuilds it after an import.
 
 ## More
 
