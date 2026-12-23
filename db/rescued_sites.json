@@ -62,6 +62,11 @@
           "banner": {"src": "/ofpgm/rest/sitebanners/whitenight.gif", "width": 88, "height": 31},
           "state": "fragment",
           "summary": "A Swedish \"what if\" campaign mod: its farewell of 2004 and the text of its first site from 2001."
+        },
+        {
+          "slug": "homefront", "name": "Operation: Homefront", "years": "2003", "address": "ofp.info/homefront",
+          "state": "fragment",
+          "summary": "A modern-day mod set in Oconee County, South Carolina: its first update, with the map and the police, vehicles and weapons it planned."
         }
       ]
     },
@@ -101,6 +106,17 @@
           "slug": "john", "name": "John's addons", "years": "2004", "address": "ofp.info/john",
           "state": "partial",
           "summary": "German WW2 armour: the Jagdpanzer, the M10 Wolverine and an Ardennes pack. The page backgrounds are lost."
+        },
+        {
+          "slug": "desert", "name": "Desert OFP Project", "years": "2003-2004", "address": "ofp.gamepark.cz/desert",
+          "banner": {"src": "/ofpgm/rest/sitebanners/desert_ofp.gif", "width": 88, "height": 34},
+          "state": "complete",
+          "summary": "Marfy's Second World War tanks and guns, in Czech and English: news, previews of nine addons and his tutorials on wheels, patina, zimmerit and tracks."
+        },
+        {
+          "slug": "crackjacks", "name": "The Omega & a-lone-wolf Alliance", "years": "2002", "address": "ofp.info/crackjacks",
+          "state": "complete",
+          "summary": "Two addon makers' work in progress, a submarine and a Soviet gun-howitzer, with a sniper training mission and the Czech words found in the game."
         }
       ]
     },
@@ -139,6 +155,11 @@
           "slug": "ofpforum", "name": "The OFP.info forum", "years": "2002-2007", "address": "ofp.info/forum", "path": "/_hosted/ofpforum/forum/",
           "state": "fragment",
           "summary": "166 topics of the more than 20,000 the board held, with the forums of the mods and sites it hosted."
+        },
+        {
+          "slug": "squad", "name": "OFP CZ Squad", "years": "2002-2003", "address": "ofp.gamezone.cz/squad",
+          "state": "most",
+          "summary": "The Czech clan of the site's own readers, in Czech: news, members, its matches against other squads, tactics, training nights and downloads."
         }
       ]
     }
