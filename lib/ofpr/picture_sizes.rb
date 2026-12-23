@@ -1,5 +1,5 @@
 module Ofpr
-  # The width and height of every gallery and card picture, measured from the mirror by
+  # The width and height of every picture a body shows, measured from the mirror by
   # `rake assets:picture_sizes`, so a page reserves their room before they load.
   module PictureSizes
     FILE = File.expand_path('../../db/picture_sizes.tsv', __dir__)

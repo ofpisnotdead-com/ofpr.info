@@ -110,7 +110,8 @@ namespace :assets do
     shown = [ofpr::Article.dataset, ofpr::Page.dataset].flat_map do |table|
       table.select_map(:body_blocks).flat_map do |blocks|
         blocks.to_a.flat_map { |block| [*block['pictures'], block['picture']].compact }
-          .map { |shot| ofpr::SmallThumbs.grown?(shot) ? shot['full'] : shot['thumb'] }
+          .map { |shot| ofpr::SmallThumbs.grown?(shot) ? shot['full'] : shot['thumb'] } +
+          blocks.to_a.flat_map { |block| block['markdown'].to_s.scan(/!\[[^\]]*\]\(<?([^)> ]+)/).flatten }
       end
     end
     files = shown.uniq.select { |path| path.start_with?('/') }

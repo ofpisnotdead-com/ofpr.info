@@ -352,6 +352,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.25; mar
   text-transform: uppercase;
 }
 .meta__sep { color: var(--text-faint); }
+.meta a { align-items: center; display: inline-flex; min-height: 24px; }
 .chip {
   border: 1px solid var(--link);
   border-radius: 2px;
@@ -823,7 +824,7 @@ span.pager__step { border-style: dashed; color: var(--text-faint); }
 .need:hover { background: var(--need-hover); color: #fff; text-decoration: none; }
 .need__name { font: 600 11px/1.4 var(--sans); letter-spacing: .04em; text-transform: uppercase; }
 .need__name::before { content: "\2193\00a0"; }
-.need__about { color: rgba(255, 255, 255, .8); font-size: 12px; }
+.need__about { color: #fff; font-size: 12px; }
 .need__page { color: var(--need-ink); font-size: 13px; }
 .needs__table-wrap { overflow-x: auto; }
 .needs__table { border-collapse: collapse; font-size: 14px; width: 100%; }

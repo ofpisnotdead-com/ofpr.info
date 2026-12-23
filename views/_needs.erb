@@ -8,7 +8,7 @@
     <% end %></div>
   <% elsif linked.any? %><div class="needs__table-wrap">
     <table class="needs__table">
-      <thead><tr><th>Addon</th><th class="needs__size">Size</th><th></th><th></th></tr></thead>
+      <thead><tr><th>Addon</th><th class="needs__size">Size</th><th><span class="visually-hidden">Its page</span></th><th><span class="visually-hidden">Download</span></th></tr></thead>
       <tbody>
         <% linked.each do |item| %><tr>
           <td><%= item['name'] %></td>

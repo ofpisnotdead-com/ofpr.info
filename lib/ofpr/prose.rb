@@ -27,7 +27,9 @@ module Ofpr
       text
     end
 
-    def self.to_html(markdown) = Kramdown::Document.new(markdown.to_s).to_html
+    def self.to_html(markdown, header_offset: 0)
+      Kramdown::Document.new(markdown.to_s, header_offset: header_offset).to_html
+    end
 
     # The id a heading with this text will be given when it is rendered, which is
     # what a link to that heading has to say. Asked rather than reimplemented, so

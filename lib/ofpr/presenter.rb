@@ -18,7 +18,19 @@ module Ofpr
       slug.empty? ? name : %(<a rel="author" href="#{page_url("/author/#{slug}")}">#{name}</a>)
     end
 
-    def prose(markdown) = Prose.to_html(markdown)
+    def prose(markdown, header_offset: 0)
+      Prose.to_html(markdown, header_offset: header_offset).gsub(/<img src="([^"]+)"/) do
+        %(<img src="#{asset(Regexp.last_match(1))}"#{picture_size(Regexp.last_match(1))})
+      end
+    end
+
+    # The page title is the h1, so a body whose headings start lower moves them up to
+    # start at h2 rather than skip a level.
+    def heading_offset(blocks)
+      levels = blocks.select { |block| block['type'] == 'prose' }
+        .flat_map { |block| block['markdown'].to_s.scan(/^(\#{1,6}) /).map { |(marks)| marks.size } }
+      levels.empty? ? 0 : [2 - levels.min, 0].min
+    end
 
     # A picture lives under `/ofpgm`, which is the mirror in development and the file
     # server in production. Pointing straight at it saves the redirect the route would
