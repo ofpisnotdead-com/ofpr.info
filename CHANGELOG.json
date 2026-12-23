@@ -1,6 +1,16 @@
 [
   {
     "date": "2026-12-23",
+    "slug": "steadier-and-lighter-pages",
+    "title": "Steadier and lighter pages",
+    "items": [
+      "The headings and labels no longer change font a moment after a page opens. The site serves its two fonts itself instead of asking Google for them.",
+      "Pages with many small thumbnails, such as MODS, load a fraction of the pictures they did.",
+      "The links under each story's title are easier to tap on a phone."
+    ]
+  },
+  {
+    "date": "2026-12-23",
     "slug": "jump-to-any-page",
     "title": "Jump to any page",
     "items": [
