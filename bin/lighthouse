@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+base=${1:-http://localhost:${PORT:-9292}}
+shift || true
+paths=("$@")
+[ ${#paths[@]} -gt 0 ] || paths=(/ /addons/weapons.html /6414-ofp-serbia.html '/search.html?searchword=desert' \
+  /screen-of-the-week.html /tutorials.html /wallpapers.html /rescued-sites.html /updates.html /archive.html)
+
+out=$(mktemp -d)
+trap 'rm -r "$out"' EXIT
+failed=0
+for path in "${paths[@]}"; do
+  report="$out/report.json"
+  CHROME_PATH=${CHROME_PATH:-/usr/bin/google-chrome} npx -y lighthouse "$base$path" --quiet \
+    --chrome-flags=--headless=new --output=json --output-path="$report" \
+    --only-categories=performance,accessibility,best-practices,seo >/dev/null 2>&1
+  node -e '
+    const [file, path] = process.argv.slice(1);
+    const report = require(file);
+    const score = (id) => Math.round(report.categories[id].score * 100);
+    const accepted = (id) => id === "image-size-responsive" || (id === "is-crawlable" && path.startsWith("/search"));
+    const failing = (id) => report.categories[id].auditRefs.map((ref) => report.audits[ref.id])
+      .filter((audit) => audit.score !== null && audit.score < 1 && audit.scoreDisplayMode !== "informative" && audit.scoreDisplayMode !== "manual");
+
+    const shown = ["accessibility", "best-practices", "seo"].flatMap(failing).filter((audit) => !accepted(audit.id));
+    if (score("performance") < 95) shown.push(...failing("performance"));
+    console.log(path, Object.keys(report.categories).map((id) => `${id} ${score(id)}`).join(", "));
+    for (const audit of shown) {
+      const items = Array.isArray(audit.details && audit.details.items) ? audit.details.items : [];
+      console.log(`  ${audit.id} ${audit.displayValue || ""}`);
+      for (const item of items.slice(0, 3)) console.log(`    ${((item.node && item.node.snippet) || item.url || "").slice(0, 140)}`);
+    }
+    process.exit(shown.length ? 1 : 0);
+  ' "$report" "$path" || failed=1
+done
+exit $failed
