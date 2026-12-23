@@ -136,6 +136,30 @@ namespace :assets do
     puts "measured #{rows.size} of #{shown.uniq.size} pictures"
   end
 
+  desc 'Rebuild the smaller copies of too-small thumbnails in the mirror and their list (MIRROR=path)'
+  task :mid_pictures do
+    require 'fileutils'
+    require 'uri'
+    fulls = [ofpr::Article.dataset, ofpr::Page.dataset].flat_map do |table|
+      table.select_map(:body_blocks).flat_map do |blocks|
+        blocks.to_a.flat_map { |block| [*block['pictures'], block['picture']].compact }
+          .select { |shot| ofpr::SmallThumbs.grown?(shot) }.map { |shot| shot['full'] }
+      end
+    end.uniq
+    local = ->(path) { File.join(MIRROR, URI::DEFAULT_PARSER.unescape(path.delete_prefix('/'))) }
+    FileUtils.rm_rf(local.call(ofpr::MidPictures::PREFIX))
+    made = fulls.select do |path|
+      next false unless File.file?(local.call(path))
+
+      target = local.call(ofpr::MidPictures::PREFIX + path.delete_prefix('/ofpgm/'))
+      FileUtils.mkdir_p(File.dirname(target))
+      size = "#{ofpr::MidPictures::WIDTH}x>"
+      system('magick', "#{local.call(path)}[0]", '-resize', size, '-strip', '-quality', '82', target)
+    end
+    File.write(ofpr::MidPictures::FILE, "#{made.sort.join("\n")}\n")
+    puts "made #{made.size} of #{fulls.size} mid-size pictures"
+  end
+
   # The layout ships with the app in public/. Only the article images are the CDN's, and
   # in development they come from the mirror through this symlink.
   desc 'Link the mirror article images into public/ofpgm (MIRROR=path)'

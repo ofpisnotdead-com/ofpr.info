@@ -9,6 +9,12 @@
 # only symlinked in for development.
 /public/ofpgm
 
+# Pictures made from the mirror, such as `rake assets:mid_pictures`, are uploaded to the
+# file server with it and never committed.
+/public/**/*.jpg
+/public/**/*.gif
+!/public/images/*
+
 # The site mirror lives in the ofp-archive checkout beside this one and is mounted here
 # by symlink for development; see ../ofp-archive/ARCHIVES.md.
 /ofpr-mirror
