@@ -408,6 +408,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.25; mar
   border-top: 1px solid var(--border);
   display: flex;
   gap: var(--space);
+  flex-wrap: wrap;
   justify-content: center;
   margin-top: calc(var(--space) * 7);
   padding-top: calc(var(--space) * 6);
@@ -424,12 +425,34 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.25; mar
 .pager a:hover { border-color: var(--link); color: var(--link); text-decoration: none; }
 .pager [aria-current="page"] { background: var(--link); border-color: var(--link); color: #fff; }
 .pager__step { padding-inline: calc(var(--space) * 3) !important; }
-.pager .pager__count {
-  border: 0;
+span.pager__step { border-style: dashed; color: var(--text-faint); }
+.pager__jump {
+  align-items: center;
   color: var(--text-faint);
+  display: flex;
+  font: 600 12px/1 var(--sans);
+  gap: var(--space);
   margin-left: calc(var(--space) * 2);
-  padding-inline: 0;
 }
+.pager__jump input {
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  font: inherit;
+  margin: 0 var(--space);
+  padding: calc(var(--space) * 2) var(--space);
+  text-align: center;
+  width: 7ch;
+}
+.pager__jump button {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  color: var(--text-muted);
+  cursor: pointer;
+  font: inherit;
+  padding: calc(var(--space) * 2.5) calc(var(--space) * 3);
+}
+.pager__jump button:hover { border-color: var(--link); color: var(--link); }
 
 /* 8 ---- article ------------------------------------------------------------ */
 
@@ -1056,9 +1079,15 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.25; mar
   .panel { padding: calc(var(--space) * 5) calc(var(--space) * 3); }
   .masthead__inner { padding-inline: calc(var(--space) * 3); }
   .menu__inner { padding-inline: calc(var(--space) * 3); }
+  .pager__far { display: none; }
+  .pager__step { padding-inline: calc(var(--space) * 2) !important; }
   .item__title { font-size: 19px; }
   .entry__title { font-size: 22px; }
   .article__title { font-size: 25px; }
+}
+
+@media (max-width: 400px) {
+  .pager__near { display: none; }
 }
 
 /* Below this the eight items and the search no longer share a line, and a menu that
@@ -1088,6 +1117,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.25; mar
 }
 
 @media (max-width: 860px) {
+  .pager__jump { flex-basis: 100%; justify-content: center; margin: calc(var(--space) * 2) 0 0; }
   .panel { padding: calc(var(--space) * 5) calc(var(--space) * 4); }
   .masthead__inner { padding: 0 calc(var(--space) * 2) calc(var(--space) * 3); }
   .card { grid-template-columns: minmax(0, 1fr); gap: calc(var(--space) * 4); }

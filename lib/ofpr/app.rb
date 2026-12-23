@@ -5,6 +5,7 @@ require_relative 'redirects'
 require_relative 'presenter'
 require_relative 'expansion'
 require_relative 'authors'
+require_relative 'search'
 require_relative 'agent_markdown'
 
 module Ofpr
@@ -44,11 +45,9 @@ module Ofpr
       set :dump_errors, true
     end
 
-    helpers Redirects, Presenter, Expansion, Authors, AgentMarkdown
+    helpers Redirects, Presenter, Expansion, Authors, Search, AgentMarkdown
 
     helpers do
-      def pager(base, start, total) = Pager.new(listing_base(base), start, total, per_page: per_page)
-
       # Stored text keeps the entities the capture had. The browser title is the one
       # place the rebuild prints them decoded.
       def page_title = @page_title ? "OFP.info 3.0 - #{Prose.decoded(@page_title)}" : 'OFP.info 3.0'
@@ -62,29 +61,6 @@ module Ofpr
       def page_url(path) = path == '/' ? '/' : "#{path}.html"
 
       def meta_description = @meta_description && Prose.decoded(@meta_description)
-
-      def search_base
-        "/search.html?searchword=#{Rack::Utils.escape(@query.word)}" \
-          "&ordering=#{@query.ordering}&searchphrase=#{@query.phrase}#{search_limit}"
-      end
-
-      def search_limit = @query.per_page == SearchQuery::PER_PAGE ? '' : "&limit=#{@query.per_page}"
-
-      def search_pager
-        Pager.new(search_base, @query.offset, @total, per_page: @query.per_page)
-      end
-
-      # com_search marks the terms in a result title as well as in its excerpt.
-      # Titles arrive from the capture with their entities already encoded, so escaping
-      # again would turn &#039; into &amp;#039;.
-      def highlight(text)
-        terms = @query.terms.sort_by { |term| -term.size }
-        return text.to_s if terms.empty?
-
-        text.to_s.gsub(/(&#?\w+;)|#{Regexp.union(terms).source}/i) do
-          Regexp.last_match(1) || %(<span class="highlight">#{Regexp.last_match(0)}</span>)
-        end
-      end
 
       # An article highlights the menu item it belongs to, which for a river article is
       # News and for a section article is that section.
@@ -214,25 +190,11 @@ module Ofpr
       @nav_path = '/'
       @identity = [StructuredData::WebSite.new(request.base_url, DESCRIPTION),
                    StructuredData::Organization.new(request.base_url, DESCRIPTION, REPO)]
-      @articles = Article.river(start: @start, per_page: per_page)
       @total = Article.count
       @pager_base = '/'
+      jump_to_page(pager(@pager_base, @start, @total))
+      @articles = Article.river(start: @start, per_page: per_page)
       respond(:listing) { listing_markdown }
-    end
-
-    def search
-      @query = SearchQuery.new(word: params['searchword'], phrase: params['searchphrase'],
-        ordering: params['ordering'], start: params['start'], limit: params['limit'])
-      @page_title = 'Search'
-      @canonical = '/search'
-      @total, @articles = Article.search(@query)
-      erb :search
-    end
-
-    def search_redirect
-      redirect "/search.html?searchword=#{Rack::Utils.escape(params['searchword'].to_s)}" \
-               "&ordering=#{params['ordering'] || 'newest'}" \
-               "&searchphrase=#{params['searchphrase'] || 'all'}", 303
     end
 
     def static_page(view, title)
@@ -268,6 +230,7 @@ module Ofpr
       return serve_group("/#{name}") if @total.zero?
 
       @pager_base = "/#{name}.html"
+      jump_to_page(pager(@pager_base, @start, @total))
       respond(:listing) { listing_markdown }
     end
 

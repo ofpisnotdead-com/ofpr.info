@@ -79,6 +79,32 @@ RSpec.describe 'the site', type: :request do
       expect(last_response.body).to include('/?wide=2&amp;start=10">Next')
     end
 
+    it 'links the first and the last page and takes a page number typed in' do
+      75.times { |i| insert_article(id: i + 1, url_path: "/#{i + 1}-a") }
+
+      get '/', start: '30'
+
+      expect(last_response.body).to include('href="/?start=0">First', 'href="/?start=70">Last',
+        '<form class="pager__jump" action="/" method="get">', 'max="8"')
+
+      get '/', page: '5', wide: '2'
+
+      expect(last_response).to be_redirect
+      expect(last_response.location).to end_with('/?wide=2&start=40')
+
+      get '/', page: '500'
+      expect(last_response.location).to end_with('/?start=70')
+    end
+
+    it 'gives a listing of two pages the same pager' do
+      11.times { |i| insert_article(id: i + 1, url_path: "/#{i + 1}-a") }
+
+      get '/'
+
+      expect(last_response.body).to include('<span class="pager__step">First</span>',
+        'href="/?start=10">Last', 'max="2"')
+    end
+
     it 'ignores a limit on a listing that is not expanded' do
       11.times { |i| insert_article(id: i + 1, url_path: "/#{i + 1}-a") }
 
@@ -399,7 +425,7 @@ RSpec.describe 'the site', type: :request do
       next_url = last_response.body[/href="([^"]*)">Next/, 1]
       get CGI.unescapeHTML(next_url)
 
-      expect(last_response.body).to include('Page 2 of 2')
+      expect(last_response.body).to include('name="page" value="2" min="1" max="2"')
       expect(last_response.body).to include('sand 12')
     end
 
@@ -416,6 +442,19 @@ RSpec.describe 'the site', type: :request do
       expect(last_response.body.scan('class="result"').size).to eq(5)
       expect(last_response.body).to include('&amp;limit=5&amp;start=5">Next')
       expect(last_response.body).to include('<option value="5" selected>')
+    end
+
+    it 'keeps the search when a page number is typed in' do
+      (3..40).each { |id| insert_article(id: id, url_path: "/#{id}-sand", title: "Desert sand #{id}") }
+
+      get '/search', searchword: 'desert sand', limit: '5'
+
+      expect(last_response.body).to include('<input type="hidden" name="searchword" value="desert sand">')
+
+      get '/search', searchword: 'desert sand', ordering: 'newest', searchphrase: 'all', limit: '5', page: '3'
+
+      expect(last_response.location)
+        .to end_with('searchword=desert+sand&ordering=newest&searchphrase=all&limit=5&start=10')
     end
 
     # The stored html has no spaces between an addon card's cells, so an excerpt taken
