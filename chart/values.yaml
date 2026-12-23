@@ -57,7 +57,12 @@ postgres:
     accessMode: ReadWriteOnce
     size: 2Gi
     storageClass: ''
-  resources: {}
+  resources:
+    requests:
+      cpu: 25m
+      memory: 96Mi
+    limits:
+      memory: 256Mi
 
 probes:
   liveness:
