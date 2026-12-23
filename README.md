@@ -45,8 +45,10 @@ bin/lighthouse       # Lighthouse on a running bin/dev, ten kinds of page
 audit a page fails, and the performance ones once that score drops below 95. It passes
 two on purpose: `image-size-responsive`, because the archive's thumbnails are the small
 files the old site had and sharper ones do not exist, and `is-crawlable` on search, which
-`robots.txt` keeps out of the index. Gallery and card pictures take their size from
-`db/picture_sizes.tsv`; `rake assets:picture_sizes` rebuilds it after an import.
+`robots.txt` keeps out of the index. The pictures in a body take their size from
+`db/picture_sizes.tsv`; `rake assets:picture_sizes` rebuilds it after an import, and
+`rake assets:mid_pictures` rebuilds the smaller copies shown where a thumbnail is too
+small to make out, under `ofpgm/_mid` in the mirror, for upload to the file server.
 
 ## More
 
