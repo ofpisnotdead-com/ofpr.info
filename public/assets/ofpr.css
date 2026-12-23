@@ -463,7 +463,7 @@ span.pager__step { border-style: dashed; color: var(--text-faint); }
   margin-bottom: calc(var(--space) * 4);
   text-transform: uppercase;
 }
-.crumbs a { color: var(--text-muted); }
+.crumbs a { color: var(--text-muted); text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; }
 
 .article__title { font-size: 30px; margin-bottom: calc(var(--space) * 3); }
 .article__meta { border-bottom: 1px solid var(--border); padding-bottom: calc(var(--space) * 4); }
@@ -541,6 +541,7 @@ span.pager__step { border-style: dashed; color: var(--text-faint); }
 /* 8d ---- updates ------------------------------------------------------------ */
 
 .updates__lede { color: var(--text-muted); margin: 0; }
+.updates__lede a { text-decoration: underline; text-underline-offset: 2px; }
 
 .stock__title, .update__date {
   color: var(--text-muted);
@@ -711,6 +712,8 @@ span.pager__step { border-style: dashed; color: var(--text-faint); }
   border: 1px solid var(--border);
   border-radius: 2px;
   display: block;
+  height: auto;
+  max-width: 100%;
 }
 .card__facts { margin: 0; }
 .card__facts > div + div { margin-top: calc(var(--space) * 3); }
@@ -737,6 +740,7 @@ span.pager__step { border-style: dashed; color: var(--text-faint); }
   border: 1px solid var(--border);
   border-radius: var(--radius);
   display: block;
+  height: auto;
   max-width: 100%;
 }
 .gallery a:hover img { border-color: var(--link); }
@@ -780,7 +784,7 @@ span.pager__step { border-style: dashed; color: var(--text-faint); }
   text-transform: uppercase;
 }
 .download__name::before { content: "\2193\00a0"; }
-.download__about { color: rgba(255, 255, 255, .75); font-size: 13px; }
+.download__about { color: #fff; font-size: 13px; }
 
 /* What a download needs: blue, so it never reads as the article's own red download. */
 .needs {

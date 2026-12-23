@@ -2,6 +2,7 @@ module Ofpr
   module SmallThumbs
     FILE = File.expand_path('../../db/small_thumbs.txt', __dir__)
     WIDTH = 100
+    SHOWN_WIDTH = 160
     PICTURE = /\.(?:jpe?g|png|gif)\z/i
 
     class << self

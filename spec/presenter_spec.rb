@@ -42,4 +42,15 @@ RSpec.describe Ofpr::Presenter do
     expect(view.download_about(link)).to eq('Changeable IR signature - dkmm_rsc_v1.exe - 0.71 MB')
     expect(view.download_about({'label' => '', 'file' => 'a.zip', 'mirror' => 1}, '2 MB')).to eq('a.zip - 2 MB')
   end
+
+  it 'gives a picture the size measured from the mirror, scaled to the width it is shown at' do
+    expect(view.picture_size('/ofpgm/campaigns/screenshots/001.JPG')).to eq(' width="240" height="200"')
+    expect(view.picture_size('/ofpgm/campaigns/screenshots/001.JPG', width: 120)).to eq(' width="120" height="100"')
+    expect(view.picture_size('/ofpgm/nowhere.jpg')).to eq('')
+  end
+
+  it 'names a picture that came without words of its own' do
+    expect(view.picture_alt({'alt' => ''})).to eq('Picture')
+    expect(view.picture_alt({'alt' => 'The Mi-17'})).to eq('The Mi-17')
+  end
 end

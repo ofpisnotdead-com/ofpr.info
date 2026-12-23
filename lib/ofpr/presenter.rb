@@ -1,5 +1,6 @@
 require_relative 'card_fields'
 require_relative 'need_pages'
+require_relative 'pictures'
 
 module Ofpr
   # What the templates ask for: the blocks of a body, the pieces of a card, and the
@@ -7,6 +8,7 @@ module Ofpr
   module Presenter
     include CardFields
     include NeedPages
+    include Pictures
 
     def blocks(record) = record[:body_blocks] || []
 
@@ -44,21 +46,6 @@ module Ofpr
 
     # A flag is all some cells hold, and a listing line has no room for a picture.
     def card_line(row) = row && Prose.plain(row.map { Prose.plain(it) }.reject(&:empty?).join(' - '), limit: 190)
-
-    # The picture a listing shows: the card's screenshot, or the first thumbnail that
-    # is not one of the site's own separators.
-    def first_picture(article)
-      blocks(article).each do |block|
-        shot = block['type'] == 'card' ? block['picture'] : shown_pictures(block['pictures']).first
-        return shot if shot
-      end
-      nil
-    end
-
-    # The archive's own stand-in for a picture it never had.
-    def missing_picture?(shot) = shot.nil? || shot['thumb'].to_s.match?(%r{/NoAvail\.jpg\z}i)
-
-    def shown_pictures(pictures) = (pictures || []).reject { |shot| shot['decoration'] }
 
     # The old site linked a file from its button and again from its mirror, and both lead
     # to the same file now.
