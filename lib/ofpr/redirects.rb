@@ -1,5 +1,11 @@
 module Ofpr
   module Redirects
+    def to_canonical_host
+      return unless settings.alias_hosts.include?(request.host)
+
+      redirect "https://#{settings.canonical_host}#{request.fullpath}", 301
+    end
+
     def showthis(old_id)
       withdrawn if old_id && Withdrawn.include?(OldId[old_id]&.[](:article_id))
       old_id ? moved_to(Conversion.article_for(old_id)) : river
@@ -23,6 +29,11 @@ module Ofpr
       halt 404 unless site&.enabled?
       redirect "/_hosted/#{name}/", 301 unless rest
       serve_hosted(site, request.path_info.delete_prefix("/_hosted/#{name}/"))
+    end
+
+    def hosted_root(folder, rest)
+      target = Hosted.at_root(folder) || pass
+      redirect "#{target}#{rest || '/'}#{kept_query}", 301
     end
 
     def serve_hosted(site, path)

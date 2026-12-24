@@ -44,6 +44,10 @@ spec:
                   key: DATABASE_URL
             - name: CDN_BASE
               value: {{ .Values.cdnBase | quote }}
+            - name: CANONICAL_HOST
+              value: {{ .Values.ingress.host | quote }}
+            - name: ALIAS_HOSTS
+              value: {{ join "," .Values.ingress.aliasHosts | quote }}
             - name: HOSTED_BASE
               value: {{ .Values.hostedBase | quote }}
             {{- range $site, $backend := .Values.hosted }}

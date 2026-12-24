@@ -30,6 +30,8 @@ ingress:
   # from-to-www-redirect needs: given a rule, nginx serves the name instead of
   # redirecting it.
   redirectHosts: []
+  # Other domains of the site, which the app sends on to the host with the path and query.
+  aliasHosts: []
   annotations: {}
   clusterIssuer: ''
   tlsSecretName: ''
