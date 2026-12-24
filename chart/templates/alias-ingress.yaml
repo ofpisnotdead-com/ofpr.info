@@ -1,0 +1,33 @@
+{{- if and .Values.ingress.enabled .Values.ingress.aliasHosts }}
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ include "ofpr-info.fullname" . }}-alias
+  labels:
+    {{- include "ofpr-info.labels" . | nindent 4 }}
+  annotations:
+    {{- if .Values.ingress.clusterIssuer }}
+    cert-manager.io/cluster-issuer: {{ .Values.ingress.clusterIssuer | quote }}
+    {{- end }}
+spec:
+  ingressClassName: {{ .Values.ingress.className }}
+  tls:
+    - hosts:
+        {{- range .Values.ingress.aliasHosts }}
+        - {{ . | quote }}
+        {{- end }}
+      secretName: {{ include "ofpr-info.tlsSecretName" . }}-alias
+  rules:
+    {{- range .Values.ingress.aliasHosts }}
+    - host: {{ . | quote }}
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ include "ofpr-info.fullname" $ }}
+                port:
+                  name: http
+    {{- end }}
+{{- end }}

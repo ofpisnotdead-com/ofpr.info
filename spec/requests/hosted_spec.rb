@@ -30,6 +30,24 @@ RSpec.describe 'a site once hosted on gamepark', type: :request do
     expect(last_response.location).to eq('http://example.org/_hosted/ofpmm/news/12.html')
   end
 
+  it 'sends the folder of a site at the root of the old server to where the site is served' do
+    get '/ofpmm/news.php?readmore=12'
+    expect(last_response.status).to eq(301)
+    expect(last_response.location).to end_with('/_hosted/ofpmm/news.php?readmore=12')
+
+    get '/ofpmm'
+    expect(last_response.location).to end_with('/_hosted/ofpmm/')
+  end
+
+  it 'sends a root folder of the forum to the forum, and passes on one no site served' do
+    allow(Ofpr::Hosted).to receive(:[]).with('ofpforum').and_return(Ofpr::Hosted['ofpmm'])
+    get '/cgi-bin/ikonboard.cgi?act=SC'
+    expect(last_response.location).to end_with('/_hosted/ofpforum/cgi-bin/ikonboard.cgi?act=SC')
+
+    get '/swissmod/'
+    expect(last_response.status).to eq(404)
+  end
+
   it 'reads past the session id a forum wrote into its links' do
     get "/_hosted/ofpmm/BHD_MOD/forum/showthread.php?s=#{'c6' * 16}&t=9"
 

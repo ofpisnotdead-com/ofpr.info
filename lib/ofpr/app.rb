@@ -40,6 +40,8 @@ module Ofpr
       set :public_folder, File.join(Ofpr.root, 'public')
       set :erb, escape_html: true
       set :cdn_base, ENV.fetch('CDN_BASE', '')
+      set :canonical_host, ENV.fetch('CANONICAL_HOST', '')
+      set :alias_hosts, ENV.fetch('ALIAS_HOSTS', '').split(',')
       # Off in production by default, which would send a 500 to the user and nothing to
       # the log. The backtrace belongs in the pod's output.
       set :dump_errors, true
@@ -110,6 +112,8 @@ module Ofpr
       def repo_url = REPO
     end
 
+    before { to_canonical_host }
+
     # What both probes ask, and it must not touch postgres. One database stands behind
     # every pod, so making readiness depend on it would empty the service rather than
     # route around anything, and restarting ruby has never fixed a database.
@@ -157,6 +161,7 @@ module Ofpr
     end
 
     get(%r{/_hosted/([a-z0-9]+)(/.*)?}) { |name, rest| hosted(name, rest) }
+    get(%r{/([A-Za-z0-9_-]+)(/.*)?}) { |folder, rest| hosted_root(folder, rest) }
 
     get(%r{/author/([^/]+?)(?:\.html)?}) { |slug| author_page(slug) }
 
