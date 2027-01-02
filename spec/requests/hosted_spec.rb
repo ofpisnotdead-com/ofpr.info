@@ -48,6 +48,14 @@ RSpec.describe 'a site once hosted on gamepark', type: :request do
     expect(last_response.status).to eq(404)
   end
 
+  it 'sends a site by the name it went by elsewhere to where it is served' do
+    allow(Ofpr::Hosted).to receive(:[]).with('lib4145').and_return(Ofpr::Hosted['ofpmm'])
+    get '/liberation4145'
+
+    expect(last_response.status).to eq(301)
+    expect(last_response.location).to end_with('/_hosted/lib4145/')
+  end
+
   it 'reads past the session id a forum wrote into its links' do
     get "/_hosted/ofpmm/BHD_MOD/forum/showthread.php?s=#{'c6' * 16}&t=9"
 

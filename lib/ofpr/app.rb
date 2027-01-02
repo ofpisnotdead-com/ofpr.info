@@ -118,6 +118,7 @@ module Ofpr
     # every pod, so making readiness depend on it would empty the service rather than
     # route around anything, and restarting ruby has never fixed a database.
     get('/healthz') { [200, {'content-type' => 'text/plain'}, "ok\n"] }
+    get('/favicon.ico') { send_file File.join(settings.public_folder, 'images/favicon.ico') }
 
     # The original served the front page at both, and old links still point at the php.
     get('/') { river }

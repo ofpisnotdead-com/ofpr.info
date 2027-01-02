@@ -18,6 +18,8 @@ module Ofpr
     SESSION = /(?<=[?&])(?:s|sid|PHPKITSID)=\h{32}(&|\z)/i
     # Folders at the root of the old server that belonged to a site other than their name.
     ROOTS = {'forum' => 'ofpforum', 'cgi-bin' => 'ofpforum', 'iB_html' => 'ofpforum'}.freeze
+    # Names a site went by outside the old server.
+    ALIASES = {'liberation4145' => 'lib4145'}.freeze
 
     Fetched = Struct.new(:body, :type, :redirect, :file)
 
@@ -31,7 +33,7 @@ module Ofpr
 
     # Where a folder at the root of the old server is served now.
     def self.at_root(folder)
-      site = ROOTS.fetch(folder, folder)
+      site = ROOTS.fetch(folder) { ALIASES.fetch(folder, folder) }
       return unless self[site]&.enabled?
 
       ROOTS.key?(folder) ? "/_hosted/#{site}/#{folder}" : "/_hosted/#{site}"

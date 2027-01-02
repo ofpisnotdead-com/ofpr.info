@@ -611,6 +611,13 @@ RSpec.describe 'the site', type: :request do
       expect(last_response.body).to include('- [Weapons](http://example.org/addons/weapons.html)')
     end
 
+    it 'answers the icon browsers ask for at the root' do
+      get '/favicon.ico'
+
+      expect(last_response).to be_ok
+      expect(last_response.body).to eq(File.binread(File.join(Ofpr.root, 'public/images/favicon.ico')))
+    end
+
     it 'keeps the sitemap it rendered rather than asking the database again' do
       get '/sitemap.xml'
       insert_article(id: 7, url_path: '/7-later')
