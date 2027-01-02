@@ -156,9 +156,12 @@ module Ofpr
     # before any route, so this never runs there.
     get %r{/ofpgm/(.+)} do |path|
       redirect "#{request.path_info.delete_prefix('/ofpgm')}#{kept_query}", 301 if path.start_with?('_hosted/')
-      halt 404 if settings.cdn_base.to_s.empty?
-      redirect "#{settings.cdn_base.delete_suffix('/')}/#{path}", 301
+      to_cdn(path)
     end
+
+    # OFP.info's own pictures, under the paths the old site gave them, which ofp.info now
+    # forwards here and which other sites still embed.
+    get(%r{/(news/.+)}) { |path| to_cdn(path) }
 
     get(%r{/_hosted/([a-z0-9]+)(/.*)?}) { |name, rest| hosted(name, rest) }
     get(%r{/([A-Za-z0-9_-]+)(/.*)?}) { |folder, rest| hosted_root(folder, rest) }

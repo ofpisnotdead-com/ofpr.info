@@ -748,6 +748,17 @@ RSpec.describe 'the site', type: :request do
 
       expect(last_response.status).to eq(404)
     end
+
+    it 'redirects a picture at its old ofp.info path to the cdn' do
+      Ofpr::App.set(:cdn_base, 'https://files.example.com/ofpr')
+
+      get '/news/pics3/OFPInfoShot04.jpg'
+
+      expect(last_response.status).to eq(301)
+      expect(last_response['Location']).to eq('https://files.example.com/ofpr/news/pics3/OFPInfoShot04.jpg')
+    ensure
+      Ofpr::App.set(:cdn_base, '')
+    end
   end
 
   describe 'what a download needs' do
