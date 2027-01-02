@@ -24,6 +24,11 @@ module Ofpr
 
     def kept_query = request.query_string.empty? ? '' : "?#{request.query_string}"
 
+    def to_cdn(path)
+      halt 404 if settings.cdn_base.to_s.empty?
+      redirect "#{settings.cdn_base.delete_suffix('/')}/#{path}", 301
+    end
+
     def hosted(name, rest)
       site = Hosted[name]
       halt 404 unless site&.enabled?
